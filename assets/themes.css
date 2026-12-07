@@ -1,0 +1,77 @@
+/* =========================================================
+   حكاية كل يوم — نظام الستايلات (Style system)
+   كل جزء من الموقع بياخد ستايله من data-style على <html>
+   3d        → الرئيسية والغلاف
+   watercolor→ صفحات الحكايات
+   flat      → الألعاب والزراير
+   ========================================================= */
+
+/* ---------- 3D: الغلاف والرئيسية ---------- */
+[data-style="3d"]{
+  --cream:#FFF1DC; --card:#FFFFFF; --ink:#3B2A1F; --ink-soft:#7A6353;
+  --radius:30px;
+  --shadow:0 16px 34px rgba(96,62,30,.18), inset 0 2px 0 rgba(255,255,255,.85);
+  --ring:inset 0 -6px 0 rgba(96,62,30,.08);
+}
+[data-style="3d"] body{
+  background:
+    radial-gradient(1200px 500px at 50% -10%, #FFE3BC 0%, rgba(255,227,188,0) 70%),
+    var(--cream);
+}
+[data-style="3d"] .card,
+[data-style="3d"] .game-card{border:0}
+[data-style="3d"] .btn{box-shadow:0 8px 0 rgba(0,0,0,.16), 0 16px 26px rgba(0,0,0,.12)}
+[data-style="3d"] .hero{box-shadow:0 14px 30px rgba(239,110,23,.22), inset 0 2px 0 rgba(255,255,255,.7)}
+
+/* ---------- Watercolor: الحكايات ---------- */
+[data-style="watercolor"]{
+  --cream:#FBF6EC; --card:#FFFDF8; --ink:#3E342C; --ink-soft:#7B6A5A;
+  --orange:#C98B4B; --orange-d:#B0743A; --teal:#6E9BB0; --teal-d:#4F7C90;
+  --yellow:#E7C66B; --pink:#D89A9A;
+  --radius:22px;
+  --shadow:0 6px 22px rgba(90,74,56,.10);
+  --ring:inset 0 0 0 1px rgba(150,125,95,.18);
+}
+[data-style="watercolor"] body{
+  background:
+    radial-gradient(900px 420px at 80% -8%, #F3E7D2 0%, rgba(243,231,210,0) 65%),
+    radial-gradient(700px 380px at 10% 10%, #EAF0EC 0%, rgba(234,240,236,0) 60%),
+    var(--cream);
+}
+[data-style="watercolor"] .card,
+[data-style="watercolor"] .game-card{border:1px solid rgba(150,125,95,.18)}
+[data-style="watercolor"] .btn{box-shadow:0 3px 10px rgba(90,74,56,.14)}
+[data-style="watercolor"] .hero{box-shadow:0 8px 24px rgba(90,74,56,.12)}
+[data-style="watercolor"] h1,[data-style="watercolor"] .sec-title{font-weight:700;letter-spacing:0}
+
+/* ---------- Flat: الألعاب والزراير ---------- */
+[data-style="flat"]{
+  --cream:#FFF9EF; --card:#FFFFFF; --ink:#2B2440; --ink-soft:#6B6480;
+  --orange:#FF8A3D; --orange-d:#EF6E17; --teal:#25B3A3; --teal-d:#178C7E;
+  --radius:18px;
+  --shadow:0 0 0 3px var(--ink);
+  --ring:0 0 0 3px var(--ink);
+}
+[data-style="flat"] body{background:var(--cream)}
+[data-style="flat"] .card,
+[data-style="flat"] .game-card{border:3px solid var(--ink);border-radius:var(--radius);box-shadow:4px 4px 0 var(--ink)}
+[data-style="flat"] .btn{border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink)}
+[data-style="flat"] .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+[data-style="flat"] .hero{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+[data-style="flat"] .chip{border:2px solid var(--ink);background:#FFF0D6}
+/* إصلاحات: أزرار flat اللي جايه من .btn-ghost لازم تاخد نفس الإطار والظل */
+[data-style="flat"] .btn-ghost,
+[data-style="flat"] .btn-sm,
+[data-style="flat"] .back-btn{
+  border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:#fff;
+}
+[data-style="flat"] .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+/* flat: عناصر الألعاب (البانل والاختيارات) */
+[data-style="flat"] .panel,
+[data-style="flat"] .count-card,
+[data-style="flat"] .done-card,
+[data-style="flat"] .ans{
+  border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);background:#fff;
+}
+[data-style="flat"] .count-card{background:#FFFCF4}
+[data-style="flat"] .ans:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}

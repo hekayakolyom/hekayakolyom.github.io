@@ -1,50 +1,84 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-style="3d">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#FFF6E9">
-<title>حكاية كل يوم — قصص وألعاب للأطفال</title>
+<title>حكاية كل يوم — قصص وألعاب لمسك ويوسف</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--cream:#FFF6E9;--orange:#FF8A3D;--teal:#25B3A3;--yellow:#FFC93C;--ink:#3B2A1F;--soft:#7A6353}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;height:100%}
-body{font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;background:
-  radial-gradient(1200px 600px at 80% -10%,#FFE3BF 0%,transparent 60%),
-  radial-gradient(900px 500px at 10% 110%,#D9F5EF 0%,transparent 60%),
-  var(--cream);
-  color:var(--ink);display:flex;align-items:center;justify-content:center;padding:24px 18px}
-.card{width:100%;max-width:520px;background:#fff;border-radius:32px;padding:34px 26px 28px;
-  text-align:center;box-shadow:0 14px 0 rgba(59,42,31,.08)}
-.logo{width:96px;height:96px;margin:0 auto 14px;display:block;filter:drop-shadow(0 8px 0 rgba(255,138,61,.25))}
-h1{margin:0;font-size:34px;line-height:1.25;letter-spacing:-.5px}
-.sub{margin:6px 0 0;color:var(--soft);font-size:16px;font-weight:500}
-.dots{display:flex;gap:10px;justify-content:center;margin:22px 0 18px}
-.dots span{width:12px;height:12px;border-radius:50%}
-.dots span:nth-child(1){background:var(--orange)}
-.dots span:nth-child(2){background:var(--yellow)}
-.dots span:nth-child(3){background:var(--teal)}
-.note{background:#FFF7E3;border-radius:20px;padding:14px 16px;font-size:17px;font-weight:700;color:#8a6420;line-height:1.7}
-.feat{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
-.feat span{background:#F3FBF9;color:#178C7E;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
-footer{margin-top:20px;color:#A3907F;font-size:13px}
-footer b{background:#FFF6E9;border-radius:999px;padding:3px 12px;font-weight:700}
-</style>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/themes.css">
 </head>
 <body>
-<main class="card">
-  <img class="logo" src="favicon.svg" alt="">
-  <h1>حكاية كل يوم</h1>
-  <p class="sub">قصص مصورة وألعاب للأطفال</p>
-  <div class="dots"><span></span><span></span><span></span></div>
-  <div class="note">النسخة الأولى بتيجي قريب 🎈<br>قصص بالعامية المصرية وألعاب بسيطة بالإيد</div>
-  <div class="feat"><span>من ٣ لـ ١٢ سنة</span><span>من غير إعلانات</span><span>موبايل وتابلت</span></div>
-  <footer>نسخة تجريبية — <b>v0</b></footer>
-</main>
+<div class="wrap">
+
+  <header class="top">
+    <img class="logo" src="favicon.svg" alt="">
+    <div class="brand">حكاية كل يوم<small>قصص مسك ويوسف — وألعاب صغيرة</small></div>
+  </header>
+
+  <section class="hero">
+    <img src="assets/3d/mesk-youssef.jpg" alt="مسك ويوسف">
+    <h1>أهلاً بيكوا في عالم مسك ويوسف 🎈</h1>
+    <p>قصص مصورة بالعامية وألعاب بسيطة بالإيد. من غير إعلانات، ومن غير نت كتير.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#stories">📖 اقرأ قصة</a>
+      <a class="btn btn-teal" href="#games">🧩 العب لعبة</a>
+    </div>
+  </section>
+
+  <h2 class="sec-title" id="stories">📚 القصص المصورة</h2>
+  <div class="cards">
+    <article class="card">
+      <img class="cover" src="assets/watercolor/mesk-youssef.jpg" alt="مَسْك والقطة البيضا">
+      <div class="body">
+        <span class="chip">قصة ١</span>
+        <h3>مَسْك والقطة البيضا</h3>
+        <p>مَسْك لقت قطة صغيرة خايفة تحت الكنبة، وعملت حاجة حلوة عشان تساعدها.</p>
+        <a class="btn btn-primary full-btn" href="story.html?s=mesk">اقرأ القصة</a>
+      </div>
+    </article>
+    <article class="card">
+      <img class="cover" src="assets/flat/mesk-youssef.jpg" alt="قصص جديدة">
+      <div class="body">
+        <span class="chip">قريبًا</span>
+        <h3>حكاية جديدة كل يوم</h3>
+        <p>مسك ويوسف في مغامرة جديدة — بنجهزها دلوقتي.</p>
+        <a class="btn btn-ghost full-btn" href="#">قريبًا</a>
+      </div>
+    </article>
+  </div>
+    </article>
+  </div>
+
+  <h2 class="sec-title" id="games">🎮 الألعاب</h2>
+  <div class="cards">
+    <a class="game-card" href="game-shapes.html">
+      <span class="game-ico">🧩</span>
+      <span>
+        <h3>وصّل الشكل</h3>
+        <p>دوس على الشكل وحطه في مكانه</p>
+      </span>
+      <span class="go">العب</span>
+    </a>
+    <a class="game-card" href="game-count.html">
+      <span class="game-ico">🔢</span>
+      <span>
+        <h3>عدّ الفواكه</h3>
+        <p>عدّ الفواكه واختار الرقم الصح</p>
+      </span>
+      <span class="go">العب</span>
+    </a>
+  </div>
+
+  <footer>
+    نسخة تجريبية للمراجعة — من غير إعلانات<br>
+    <span class="ver">v1</span>
+  </footer>
+</div>
 </body>
 </html>
