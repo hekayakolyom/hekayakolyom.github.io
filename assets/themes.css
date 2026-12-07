@@ -75,3 +75,25 @@
 }
 [data-style="flat"] .count-card{background:#FFFCF4}
 [data-style="flat"] .ans:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+/* زرار التحديث */
+.refresh-btn{width:46px;min-height:46px;padding:0;font-size:18px;flex:0 0 auto}
+.refresh-btn.has-update{background:#FFF0D6;box-shadow:0 0 0 3px #FFC93C inset}
+[data-style="flat"] .refresh-btn{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+/* زرار التحديث العايم */
+#refreshBtn{position:fixed;bottom:18px;inset-inline-start:18px;z-index:60;
+  width:52px;height:52px;border-radius:50%;font-size:22px;line-height:1;
+  display:grid;place-items:center;background:#fff;color:var(--ink);
+  border:2px solid rgba(59,42,31,.12);box-shadow:0 6px 18px rgba(59,42,31,.18);
+  opacity:.92;transition:transform .1s,opacity .15s}
+#refreshBtn:active{transform:scale(.94)}
+#refreshBtn.has-update{background:#FFE9B8;border-color:#E7A93B;opacity:1}
+#refreshBtn:disabled{opacity:.6}
+[data-style="flat"] #refreshBtn{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:16px}
+/* شكل أوضح لزرار التحديث */
+#refreshBtn{width:auto;height:auto;min-height:44px;padding:0 16px;border-radius:999px;
+  font-size:15px;font-weight:800;gap:6px;display:inline-flex;align-items:center;
+  background:#FF8A3D;color:#fff;border:0;box-shadow:0 6px 18px rgba(239,110,23,.35);opacity:.95}
+#refreshBtn.has-update{background:#FFC93C;color:#3B2A1F}
+[data-style="watercolor"] #refreshBtn{background:#B0743A;box-shadow:0 4px 14px rgba(120,80,40,.30)}
+[data-style="flat"] #refreshBtn{background:#fff;color:var(--ink);border:3px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);border-radius:14px}
