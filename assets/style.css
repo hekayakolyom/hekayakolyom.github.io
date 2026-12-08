@@ -121,3 +121,20 @@ footer .ver{display:inline-block;background:#fff;border-radius:999px;padding:4px
 .ans.right{background:#DFF7E8;color:#1D7A45}
 .ans.wrong{background:#FFE4E4;color:#B23B3B}
 .celebrate{text-align:center;font-size:34px;margin-top:6px;min-height:44px}
+
+/* ---------- لعبة لاقي المختلف ---------- */
+.pick-grid{display:grid;gap:12px;margin-top:14px}
+.tile{min-height:92px;border-radius:20px;background:#FFFCF4;font-size:42px;
+  display:grid;place-items:center;box-shadow:0 5px 0 rgba(59,42,31,.12);
+  transition:transform .08s,background .15s;border:0;cursor:pointer}
+.tile:active{transform:translateY(3px)}
+.tile.right{background:#DFF7E8;box-shadow:0 0 0 4px #1D7A45 inset}
+.tile.wrong{background:#FFE4E4}
+
+/* ---------- لعبة الألوان ---------- */
+.swatch-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.swatch{min-height:96px;border-radius:20px;border:3px solid rgba(43,36,64,.12);
+  box-shadow:0 5px 0 rgba(59,42,31,.12);cursor:pointer;transition:transform .08s}
+.swatch:active{transform:translateY(3px)}
+.swatch.right{box-shadow:0 0 0 6px #1D7A45 inset}
+.swatch.wrong{opacity:.45}
