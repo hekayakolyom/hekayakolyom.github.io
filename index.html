@@ -16,6 +16,22 @@
 <link rel="stylesheet" href="assets/style.css?v=3">
 <link rel="stylesheet" href="assets/themes.css?v=5">
 <script src="assets/refresh.js?v=4" defer></script>
+
+<style>
+html{scroll-behavior:smooth}
+.quicknav{position:sticky;top:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:10px 4px 12px;margin:0 -4px;background:linear-gradient(#FFF6E9 70%,rgba(255,246,233,.75));
+  backdrop-filter:blur(6px)}
+.quicknav a{display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;
+  padding:12px 14px;text-decoration:none;color:var(--ink);font-weight:800;font-size:17px;
+  box-shadow:0 3px 0 rgba(59,42,31,.10);border:2px solid #FFE3C8;transition:transform .12s}
+.quicknav a:active{transform:translateY(2px)}
+.quicknav a .ico{font-size:26px;line-height:1}
+.quicknav a small{display:block;font-size:12px;font-weight:700;color:var(--ink-soft)}
+.quicknav a.g{background:#EFFBF9;border-color:#CBEFE9}
+.quicknav a.s{background:#FFF3E6;border-color:#FFDCC0}
+#stories,#games{scroll-margin-top:88px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -24,6 +40,12 @@
     <img class="logo" src="favicon.svg" alt="">
     <div class="brand">حكاية كل يوم<small>قصص مسك ويوسف والبيبي عمر — وألعاب صغيرة</small></div>
   </header>
+
+
+  <nav class="quicknav" aria-label="التنقل السريع">
+    <a class="s" href="#stories"><span class="ico">📚</span><span>القصص<small>٥ حكايات بالصوت</small></span></a>
+    <a class="g" href="#games"><span class="ico">🎮</span><span>الألعاب<small>٦ ألعاب تعليمية</small></span></a>
+  </nav>
 
   <section class="hero">
     <img src="assets/3d/mesk-youssef.jpg" alt="مسك ويوسف">
