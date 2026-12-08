@@ -17,15 +17,17 @@
 <link rel="stylesheet" href="assets/themes.css?v=5">
 <script src="assets/refresh.js?v=4" defer></script>
 <style>
-.home-tiles{display:grid;gap:16px;margin:20px 0 12px}
-.home-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  text-decoration:none;color:var(--ink);border-radius:28px;padding:26px 18px;border:3px solid #FFE0C4;
-  background:#FFF7EC;box-shadow:0 6px 0 rgba(59,42,31,.08);transition:transform .12s}
-.home-tile:active{transform:translateY(3px)}
-.home-tile .ht-ico{font-size:52px;line-height:1}
-.home-tile .ht-title{font-size:26px;font-weight:800}
-.home-tile .ht-sub{font-size:15px;font-weight:700;color:var(--ink-soft)}
-.home-tile.games{background:#EFFBF9;border-color:#C6EEE8}
+.sections{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 12px}
+.section-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  text-decoration:none;color:var(--ink);border-radius:26px;padding:22px 12px;border:3px solid #FFE0C4;
+  background:#FFF7EC;box-shadow:0 6px 0 rgba(59,42,31,.08);transition:transform .12s;text-align:center}
+.section-tile:active{transform:translateY(3px)}
+.section-tile .st-ico{font-size:44px;line-height:1}
+.section-tile .st-title{font-size:20px;font-weight:800}
+.section-tile .st-sub{font-size:13px;font-weight:700;color:var(--ink-soft)}
+.section-tile.soon{border-style:dashed;background:#FBF6EE;opacity:.75;pointer-events:none}
+.section-tile.soon .st-sub{color:#B08968}
+@media (min-width:560px){ .sections{grid-template-columns:repeat(3,1fr)} }
 </style>
 </head>
 <body>
@@ -42,20 +44,35 @@
     <p>حكايات بالصوت وألعاب تعليمية. من غير إعلانات.</p>
   </section>
 
-  <div class="home-tiles">
-    <a class="home-tile stories" href="stories.html">
-      <span class="ht-ico">📚</span>
-      <span class="ht-title">القصص</span>
-      <span class="ht-sub">٥ حكايات بالصوت</span>
-    </a>
-    <a class="home-tile games" href="games.html">
-      <span class="ht-ico">🎮</span>
-      <span class="ht-title">الألعاب</span>
-      <span class="ht-sub">٦ ألعاب تعليمية</span>
-    </a>
+  <!-- أقسام الموقع: زوّد قسم جديد بسطر واحد هنا -->
+  <div class="sections" id="sections">
+    <a class="section-tile" href="stories.html"><span class="st-ico">📚</span><span class="st-title">القصص</span><span class="st-sub">٥ حكايات بالصوت</span></a>
+    <a class="section-tile" href="games.html"><span class="st-ico">🎮</span><span class="st-title">الألعاب</span><span class="st-sub">٦ ألعاب تعليمية</span></a>
   </div>
 
-  <footer><span class="ver">v2</span></footer>
+  <footer><span class="ver">v3</span></footer>
 </div>
+
+<script>
+const SECTIONS = [
+  {emoji:'📚', title:'القصص',   sub:'٥ حكايات بالصوت', href:'stories.html'},
+  {emoji:'🎮', title:'الألعاب',  sub:'٦ ألعاب تعليمية',  href:'games.html'},
+  {emoji:'✂️', title:'قطع تعليمية', sub:'قريبًا',        soon:true},
+  {emoji:'🖍️', title:'رسم',      sub:'قريبًا',           soon:true}
+];
+
+(function render(){
+  const box = document.getElementById('sections');
+  if (!box) return;
+  box.innerHTML = SECTIONS.map(s => {
+    const inner = '<span class="st-ico">' + s.emoji + '</span>' +
+                  '<span class="st-title">' + s.title + '</span>' +
+                  '<span class="st-sub">' + s.sub + '</span>';
+    return s.soon
+      ? '<div class="section-tile soon">' + inner + '</div>'
+      : '<a class="section-tile" href="' + s.href + '">' + inner + '</a>';
+  }).join('');
+})();
+</script>
 </body>
 </html>
