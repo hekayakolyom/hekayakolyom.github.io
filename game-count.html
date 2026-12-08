@@ -15,7 +15,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=3">
 <link rel="stylesheet" href="assets/themes.css?v=5">
-<script src="assets/refresh.js?v=4" defer></script>
+<link rel="stylesheet" href="assets/game-kit.css">
+<script src="assets/refresh.js?v=4" defer>document.getElementById('sndSlot').appendChild(GK.soundButton());
+</script>
+<script src="assets/game-kit.js"></script>
+<script>window.GK=window.GK||{sfx:{tap:function(){},pop:function(){},correct:function(){},wrong:function(){},streak:function(){},star:function(){},win:function(){},lose:function(){}},voice:function(){},haptic:function(){},confetti:function(){},best:function(){return 0},setBest:function(){return false},reward:function(){},banner:function(){},intro:function(o){if(o&&o.onStart)o.onStart();},soundButton:function(){var b=document.createElement('button');b.className='btn btn-ghost btn-sm';b.textContent='🔊';return b;},stars:function(){return ''}};</script>
 <style>
 .count-card .it{cursor:pointer;transition:transform .15s,opacity .15s;position:relative;display:inline-block}
 .count-card .it.counted{opacity:.45;transform:scale(.86)}
@@ -31,6 +35,7 @@
   <header class="top">
     <a href="index.html"><img class="logo" src="favicon.svg" alt="الرئيسية"></a>
     <div class="brand">عدّ مع مسك<small>دوس على كل حاجة وعدّها واحدة واحدة</small></div>
+    <span id="sndSlot"></span>
     <a class="btn btn-ghost btn-sm back-btn" href="index.html">🏠</a>
   </header>
 
@@ -50,6 +55,7 @@
 </div>
 
 <script>
+var streak = 0;
 const FRUITS = [
   {e:'🍎', n:'تفاحة'}, {e:'🍌', n:'موزة'}, {e:'🍓', n:'فراولة'},
   {e:'🍊', n:'برتقالة'}, {e:'🍇', n:'عنب'}, {e:'🍉', n:'بطيخة'},
@@ -151,13 +157,13 @@ function choose(btn, right){
     score++;
     scoreEl.textContent = ar(score) + ' من ' + ar(TOTAL);
     tone(700,.1); tone(980,.16,'sine',0.1);
-    if (navigator.vibrate) navigator.vibrate(18);
+    GK.haptic(18);
     round++;
     setTimeout(() => { if (round >= TOTAL) win(); else newRound(); }, 700);
   } else {
     mistakes++;
     btn.classList.add('wrong','shake');
-    tone(200,.16,'triangle');
+    GK.sfx.wrong(); streak = 0;
     help.textContent = 'قرّب: دوس على كل واحدة وعدّها';
     setTimeout(() => { btn.classList.remove('wrong','shake'); }, 620);
   }
@@ -180,7 +186,8 @@ function win(){
     '<button class="btn btn-primary" onclick="restart()">🔁 العب تاني</button>' +
     '<a class="btn btn-teal" href="game-add.html">➕ اجمع مع مسك</a>' +
     '<a class="btn btn-ghost" href="index.html">🏠 الرئيسية</a></div>';
-  [523,659,784,1047].forEach((f,k)=>tone(f,.18,'sine',k*0.1));
+GK.reward(doneBox.querySelector('.done-card'), 'count', score, 'صح');
+  GK.sfx.win(); GK.confetti(); GK.voice('win');
 }
 
 function restart(){
@@ -206,7 +213,7 @@ function tone(f, dur, type, delay){
   }catch(e){}
 }
 
-newRound();
+GK.intro({emoji:'🔢', title:'عدّ مع مسك', goal:'دوس على كل حاجة وعدّها، وبعدين اختار الرقم.', best: GK.best('count') || '', onStart: function(){ newRound(); }});
 </script>
 </body>
 </html>

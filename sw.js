@@ -1,6 +1,6 @@
 /* حكاية كل يوم — service worker
    شبكة أولاً للصفحات، وكاش للصور والصوت، ومسح النسخ القديمة عند التحديث */
-const V = 'hekaya-2026-12-08-10';
+const V = 'hekaya-2026-12-08-11';
 
 self.addEventListener('install', () => { self.skipWaiting(); });
 
