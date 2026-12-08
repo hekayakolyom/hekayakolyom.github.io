@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#FFF6E9">
-<title>وصّل الشكل — حكايات وألعاب</title>
+<title>وصّل الشكل — حكاية كل يوم</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +13,11 @@
 <link rel="stylesheet" href="assets/style.css?v=3">
 <link rel="stylesheet" href="assets/themes.css?v=5">
 <script src="assets/refresh.js?v=4" defer></script>
+<style>
+.tray .rot{display:inline-block}
+.slots.six{grid-template-columns:1fr 1fr 1fr;gap:10px}
+.slots.six .slot{border-radius:18px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -23,31 +28,44 @@
   </header>
 
   <div class="scorebar"><span>⭐</span><span class="stars" id="score">٠ من ٤</span></div>
+  <div class="levelbar"><span id="lvl">المستوى ١</span><span class="bar"><i id="bar"></i></span></div>
 
-  <div class="panel">
+  <div class="panel" id="panel">
     <div class="tray" id="tray"></div>
     <div class="slots" id="slots"></div>
   </div>
 
   <div id="doneBox"></div>
 
-  <footer><span class="ver">v1</span></footer>
+  <footer><span class="ver">v2</span></footer>
 </div>
 
 <script>
-const SHAPES = [
+const ALL = [
   {id:'circle',  name:'دايرة', color:'#FF8A3D', svg:'<circle cx="50" cy="50" r="39"/>'},
   {id:'square',  name:'مربع',  color:'#25B3A3', svg:'<rect x="13" y="13" width="74" height="74" rx="10"/>'},
   {id:'triangle',name:'مثلث',  color:'#FF6F91', svg:'<path d="M50 11 L90 84 L10 84 Z"/>'},
-  {id:'star',    name:'نجمة',  color:'#FFC93C', svg:'<path d="M50 8l12.4 27.6 30 2.9-22.6 20 6.6 29.4L50 73.5 23.6 87.9l6.6-29.4-22.6-20 30-2.9z"/>'}
+  {id:'star',    name:'نجمة',  color:'#FFC93C', svg:'<path d="M50 8l12.4 27.6 30 2.9-22.6 20 6.6 29.4L50 73.5 23.6 87.9l6.6-29.4-22.6-20 30-2.9z"/>'},
+  {id:'rect',    name:'مستطيل',color:'#7C6BD6', svg:'<rect x="7" y="27" width="86" height="46" rx="9"/>'},
+  {id:'oval',    name:'بيضاوي',color:'#4EA8DE', svg:'<ellipse cx="50" cy="50" rx="42" ry="27"/>'},
+  {id:'heart',   name:'قلب',   color:'#FF5C8A', svg:'<path d="M50 87C50 87 11 61 11 37c0-13 10-22 21-22 9 0 15 5 18 12 3-7 9-12 18-12 11 0 21 9 21 22 0 24-39 50-39 50z"/>'}
+];
+
+const LEVELS = [
+  {count:4, rot:false, hint:'دوس على الشكل وبعدين على مكانه'},
+  {count:6, rot:false, hint:'بقى فيه أشكال أكتر'},
+  {count:6, rot:true,  hint:'الشكل ممكن يكون مقلوب أو صغير، لسه هو هو'}
 ];
 
 const tray = document.getElementById('tray');
 const slots = document.getElementById('slots');
 const scoreEl = document.getElementById('score');
+const lvlEl = document.getElementById('lvl');
+const barEl = document.getElementById('bar');
+const panel = document.getElementById('panel');
 const doneBox = document.getElementById('doneBox');
 
-let selected = null, matched = 0;
+let level = 0, matched = 0, selected = null, mistakes = 0, total = 4;
 
 function svg(shape, fill, size){
   return '<svg viewBox="0 0 100 100" width="' + size + '" height="' + size + '" fill="' + fill + '" aria-hidden="true">' + shape.svg + '</svg>';
@@ -56,17 +74,29 @@ function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j = Ma
 function ar(n){ return String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
 
 function build(){
+  const cfg = LEVELS[level];
   matched = 0; selected = null;
   doneBox.innerHTML = '';
-  document.querySelector('.panel').style.display = '';
-  scoreEl.textContent = '٠ من ٤';
+  panel.style.display = '';
+  lvlEl.textContent = 'المستوى ' + ar(level+1);
+  barEl.style.width = '0%';
+  const set = ALL.slice(0, cfg.count);
+  total = set.length;
+  scoreEl.textContent = '٠ من ' + ar(total);
   tray.innerHTML = ''; slots.innerHTML = '';
+  slots.className = 'slots' + (total > 4 ? ' six' : '');
 
-  shuffle(SHAPES).forEach(s => {
+  shuffle(set).forEach(s => {
     const b = document.createElement('button');
     b.className = 'shape'; b.dataset.id = s.id;
     b.setAttribute('aria-label', 'شكل ' + s.name);
-    b.innerHTML = svg(s, s.color, 54);
+    if (cfg.rot){
+      const deg = Math.round((Math.random()*50) - 25);
+      const size = Math.random() < .5 ? 46 : 56;
+      b.innerHTML = '<span class="rot" style="transform:rotate(' + deg + 'deg)">' + svg(s, s.color, size) + '</span>';
+    } else {
+      b.innerHTML = svg(s, s.color, 54);
+    }
     b.addEventListener('click', () => {
       document.querySelectorAll('.shape.sel').forEach(x => x.classList.remove('sel'));
       b.classList.add('sel');
@@ -77,11 +107,11 @@ function build(){
     tray.appendChild(b);
   });
 
-  shuffle(SHAPES).forEach(s => {
+  shuffle(set).forEach(s => {
     const d = document.createElement('button');
     d.className = 'slot'; d.dataset.id = s.id;
     d.setAttribute('aria-label', 'مكان ' + s.name);
-    d.innerHTML = svg(s, '#EEDCC2', 66);
+    d.innerHTML = svg(s, '#EEDCC2', total > 4 ? 54 : 66);
     d.addEventListener('click', () => tryPlace(d, s));
     slots.appendChild(d);
   });
@@ -89,35 +119,73 @@ function build(){
 
 function tryPlace(slot, shape){
   if (slot.classList.contains('filled')) return;
-  if (!selected){ slot.classList.add('shake'); setTimeout(()=>slot.classList.remove('shake'), 340); tone(220,.1,'triangle'); return; }
+  if (!selected){
+    slot.classList.add('shake'); setTimeout(()=>slot.classList.remove('shake'), 340);
+    tone(220,.1,'triangle'); return;
+  }
   if (selected === shape.id){
     slot.classList.add('filled','pop');
-    slot.innerHTML = svg(shape, shape.color, 66);
+    slot.innerHTML = svg(shape, shape.color, total > 4 ? 54 : 66);
     const chip = document.querySelector('.shape[data-id="' + shape.id + '"]');
     if (chip) chip.classList.add('done');
     matched++;
-    scoreEl.textContent = ar(matched) + ' من ٤';
+    scoreEl.textContent = ar(matched) + ' من ' + ar(total);
+    barEl.style.width = Math.round((matched/total)*100) + '%';
     good();
     if (navigator.vibrate) navigator.vibrate(18);
     document.querySelectorAll('.slot').forEach(x => x.classList.remove('hint'));
     selected = null;
-    if (matched === 4) setTimeout(win, 380);
+    if (matched === total) setTimeout(levelDone, 420);
   } else {
+    mistakes++;
     slot.classList.add('shake');
     setTimeout(()=>slot.classList.remove('shake'), 340);
     tone(200, .16, 'triangle');
   }
 }
 
+function stars(){
+  if (mistakes <= 1) return 3;
+  if (mistakes <= 4) return 2;
+  return 1;
+}
+
+function levelDone(){
+  if (level < LEVELS.length - 1){
+    panel.style.display = 'none';
+    doneBox.innerHTML = '<div class="done-card"><div class="big">✅</div>' +
+      '<h2>خلصت المستوى ' + ar(level+1) + '</h2>' +
+      '<div class="moral">' + LEVELS[level+1].hint + '</div>' +
+      '<button class="btn btn-primary" onclick="nextLevel()">➡️ المستوى ' + ar(level+2) + '</button>' +
+      '<a class="btn btn-ghost" href="index.html">🏠 الرئيسية</a></div>';
+    [523,659,784].forEach((f,k)=>tone(f,.16,'sine',k*0.1));
+  } else {
+    win();
+  }
+}
+
+function nextLevel(){
+  level++;
+  build();
+}
+
 function win(){
-  document.querySelector('.panel').style.display = 'none';
+  panel.style.display = 'none';
+  barEl.style.width = '100%';
+  const st = stars();
+  const line = '⭐'.repeat(st) + '☆'.repeat(3 - st);
   doneBox.innerHTML = '<div class="done-card"><div class="big">🎉</div>' +
     '<h2>برافو! وصّلت كل الأشكال</h2>' +
-    '<div class="moral">دايرة • مربع • مثلث • نجمة</div>' +
-    '<button class="btn btn-primary" onclick="build()">🔁 العب تاني</button>' +
-    '<a class="btn btn-teal" href="game-count.html">🔢 لعبة العدّ</a>' +
+    '<div class="moral">' + line + '<br>دايرة • مربع • مثلث • نجمة • مستطيل • بيضاوي • قلب</div>' +
+    '<button class="btn btn-primary" onclick="restart()">🔁 من الأول</button>' +
+    '<a class="btn btn-teal" href="game-odd.html">🔍 اللي شكله مختلف</a>' +
     '<a class="btn btn-ghost" href="index.html">🏠 الرئيسية</a></div>';
   [523,659,784,1047].forEach((f,k)=>tone(f,.18,'sine',k*0.1));
+}
+
+function restart(){
+  level = 0; mistakes = 0;
+  build();
 }
 
 let actx;

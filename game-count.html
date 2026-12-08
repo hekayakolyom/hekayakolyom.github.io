@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#FFF6E9">
-<title>عدّ الفواكه — حكايات وألعاب</title>
+<title>عدّ مع مسك — حكاية كل يوم</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,77 +13,134 @@
 <link rel="stylesheet" href="assets/style.css?v=3">
 <link rel="stylesheet" href="assets/themes.css?v=5">
 <script src="assets/refresh.js?v=4" defer></script>
+<style>
+.count-card .it{cursor:pointer;transition:transform .15s,opacity .15s;position:relative;display:inline-block}
+.count-card .it.counted{opacity:.45;transform:scale(.86)}
+.count-card .it .bd{position:absolute;inset:auto 0 0 0;margin:auto;font-size:13px;font-weight:800;
+  color:#fff;background:var(--teal);border-radius:999px;width:22px;height:22px;line-height:22px;
+  text-align:center;opacity:0;transition:opacity .15s}
+.count-card .it.counted .bd{opacity:1}
+.taphelp{font-size:14px;font-weight:700;color:var(--ink-soft);text-align:center;margin:2px 0 8px}
+</style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <a href="index.html"><img class="logo" src="favicon.svg" alt="الرئيسية"></a>
-    <div class="brand">عدّ الفواكه<small>عدّ الفواكه واختار الرقم الصح</small></div>
+    <div class="brand">عدّ مع مسك<small>دوس على كل حاجة وعدّها واحدة واحدة</small></div>
     <a class="btn btn-ghost btn-sm back-btn" href="index.html">🏠</a>
   </header>
 
-  <div class="scorebar"><span>⭐</span><span class="stars" id="score">٠ من ٦</span></div>
+  <div class="scorebar"><span>⭐</span><span class="stars" id="score">٠ من ٨</span></div>
+  <div class="levelbar"><span id="lvl">المستوى ١</span><span class="bar"><i id="bar"></i></span></div>
 
   <div class="panel" id="panel">
     <p class="q" id="q">فيه كام تفاحة؟</p>
+    <p class="taphelp" id="help">دوس على كل واحدة وأنت بتعدّ</p>
     <div class="count-card" id="fruits"></div>
     <div class="answers" id="answers"></div>
   </div>
 
   <div id="doneBox"></div>
 
-  <footer><span class="ver">v1</span></footer>
+  <footer><span class="ver">v2</span></footer>
 </div>
 
 <script>
 const FRUITS = [
   {e:'🍎', n:'تفاحة'}, {e:'🍌', n:'موزة'}, {e:'🍓', n:'فراولة'},
-  {e:'🍊', n:'برتقالة'}, {e:'🍇', n:'عنب'}, {e:'🍉', n:'بطيخة'}
+  {e:'🍊', n:'برتقالة'}, {e:'🍇', n:'عنب'}, {e:'🍉', n:'بطيخة'},
+  {e:'🥕', n:'جزرة'}, {e:'🍪', n:'بسكوتة'}
 ];
-const TOTAL = 6;
+const TOTAL = 8;
 const q = document.getElementById('q');
+const help = document.getElementById('help');
 const fruits = document.getElementById('fruits');
 const answers = document.getElementById('answers');
 const scoreEl = document.getElementById('score');
+const lvlEl = document.getElementById('lvl');
+const barEl = document.getElementById('bar');
 const panel = document.getElementById('panel');
 const doneBox = document.getElementById('doneBox');
 
-let round = 0, score = 0, locked = false;
+let round = 0, score = 0, mistakes = 0, locked = false, target = 0;
 
 function ar(n){ return String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
 function rnd(a,b){ return a + Math.floor(Math.random()*(b-a+1)); }
 function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function levelOf(r){ return r < 3 ? 1 : (r < 6 ? 2 : 3); }
 
 function newRound(){
   locked = false;
+  const lvl = levelOf(round);
   const f = pick(FRUITS);
-  const max = round < 2 ? 5 : 9;
-  const n = rnd(1, max);
-  q.textContent = 'فيه كام ' + f.n + '؟';
-  fruits.innerHTML = '';
-  for (let i=0;i<n;i++){
-    const s = document.createElement('span');
-    s.textContent = f.e;
-    s.style.animation = 'pop .3s ' + (i*0.05) + 's both';
-    fruits.appendChild(s);
+  let items = [];
+
+  if (lvl === 1){
+    target = rnd(1,5);
+    help.textContent = 'دوس على كل واحدة وأنت بتعدّ';
+  } else if (lvl === 2){
+    target = rnd(6,10);
+    help.textContent = 'عدّ بصوت عالي مع مسك';
+  } else {
+    target = rnd(4,8);
+    help.textContent = 'خد بالك: عدّ النوع اللي في السؤال بس';
   }
 
-  const opts = new Set([n]);
+  for (let i=0;i<target;i++) items.push(f.e);
+
+  if (lvl === 3){
+    const others = FRUITS.filter(x => x.e !== f.e);
+    const extra = rnd(2,4);
+    for (let i=0;i<extra;i++) items.push(pick(others).e);
+  }
+
+  items.sort(() => Math.random() - .5);
+
+  q.textContent = 'فيه كام ' + f.n + '؟';
+  lvlEl.textContent = 'المستوى ' + ar(lvl);
+  barEl.style.width = Math.round((round / TOTAL) * 100) + '%';
+
+  fruits.innerHTML = '';
+  items.forEach((e, i) => {
+    const s = document.createElement('span');
+    s.className = 'it';
+    s.style.animation = 'pop .3s ' + (i*0.04) + 's both';
+    s.innerHTML = e + '<i class="bd"></i>';
+    s.addEventListener('click', () => {
+      s.classList.toggle('counted');
+      renumber();
+      tone(520,.06);
+    });
+    fruits.appendChild(s);
+  });
+  renumber();
+
+  const opts = new Set([target]);
   while (opts.size < 4){
-    const v = n + pick([-2,-1,1,2,3]);
-    if (v >= 1 && v <= 12 && v !== n) opts.add(v);
+    const v = target + pick([-3,-2,-1,1,2,3]);
+    if (v >= 1 && v <= 12 && v !== target) opts.add(v);
   }
   const list = [...opts].sort(() => Math.random() - .5);
   answers.innerHTML = '';
   list.forEach(v => {
     const b = document.createElement('button');
     b.className = 'ans'; b.textContent = ar(v);
-    b.addEventListener('click', () => choose(b, v === n, n));
+    b.addEventListener('click', () => choose(b, v === target));
     answers.appendChild(b);
   });
 }
 
-function choose(btn, right, n){
+function renumber(){
+  let k = 0;
+  fruits.querySelectorAll('.it').forEach(it => {
+    const bd = it.querySelector('.bd');
+    if (it.classList.contains('counted')){ k++; bd.textContent = ar(k); }
+    else bd.textContent = '';
+  });
+}
+
+function choose(btn, right){
   if (locked) return;
   if (right){
     locked = true;
@@ -93,29 +150,38 @@ function choose(btn, right, n){
     tone(700,.1); tone(980,.16,'sine',0.1);
     if (navigator.vibrate) navigator.vibrate(18);
     round++;
-    setTimeout(() => {
-      if (round >= TOTAL) win(); else newRound();
-    }, 700);
+    setTimeout(() => { if (round >= TOTAL) win(); else newRound(); }, 700);
   } else {
+    mistakes++;
     btn.classList.add('wrong','shake');
     tone(200,.16,'triangle');
+    help.textContent = 'قرّب: دوس على كل واحدة وعدّها';
     setTimeout(() => { btn.classList.remove('wrong','shake'); }, 620);
   }
 }
 
+function stars(){
+  if (mistakes <= 1) return 3;
+  if (mistakes <= 3) return 2;
+  return 1;
+}
+
 function win(){
   panel.style.display = 'none';
+  barEl.style.width = '100%';
+  const st = stars();
+  const line = '⭐'.repeat(st) + '☆'.repeat(3 - st);
   doneBox.innerHTML = '<div class="done-card"><div class="big">🎉</div>' +
     '<h2>برافو! عدّيت كل حاجة</h2>' +
-    '<div class="moral">' + ar(score) + ' من ' + ar(TOTAL) + ' صح</div>' +
+    '<div class="moral">' + line + '<br>' + ar(score) + ' من ' + ar(TOTAL) + ' صح، و' + ar(mistakes) + ' غلطة</div>' +
     '<button class="btn btn-primary" onclick="restart()">🔁 العب تاني</button>' +
-    '<a class="btn btn-teal" href="game-shapes.html">🧩 لعبة الأشكال</a>' +
+    '<a class="btn btn-teal" href="game-add.html">➕ اجمع مع مسك</a>' +
     '<a class="btn btn-ghost" href="index.html">🏠 الرئيسية</a></div>';
   [523,659,784,1047].forEach((f,k)=>tone(f,.18,'sine',k*0.1));
 }
 
 function restart(){
-  round = 0; score = 0;
+  round = 0; score = 0; mistakes = 0;
   scoreEl.textContent = '٠ من ' + ar(TOTAL);
   panel.style.display = '';
   doneBox.innerHTML = '';
