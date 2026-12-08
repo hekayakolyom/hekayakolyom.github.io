@@ -47,6 +47,22 @@
 
 <script>
 const STORIES = {
+  souq: {
+    title: 'مَسْك ويوسف في السوق',
+    pages: [
+      {img:'assets/watercolor/souq/p01.jpg', text:'مَسْك ويوسف راحوا السوق مع ماما. السوق فيه ألوان كتير، وريحة فاكهة، وناس بتنده: تعالى شوف!'},
+      {img:'assets/watercolor/souq/p02.jpg', text:'يوسف شاف عربية فواكه مليانة فراولة. ساب إيد مَسْك وجري يشوف. «يوسف، استنى!» ندهت مَسْك.'},
+      {img:'assets/watercolor/souq/p03.jpg', text:'لحظة واحدة… ويوسف اختفى بين الناس. مَسْك لفّت حوالين نفسها: «يوسف؟ يوسف!» مفيش رد.'},
+      {img:'assets/watercolor/souq/p04.jpg', text:'قلب مَسْك دقّ بسرعة. بس افتكرت كلام ماما: «لو ضعتِ، قفي مكانك وكلّمي راجل أو ست في دكان.»'},
+      {img:'assets/watercolor/souq/p05.jpg', text:'مَسْك وقفت مكانها، وبَصّت حوالينها. شافت راجل كبير واقف في دكان فاكهة، وشكله طيب. «لو سمحت يا عم، أخويا ضاع.»'},
+      {img:'assets/watercolor/souq/p06.jpg', text:'الراجل حطّ السلة وقال: «متخافيش يا حبيبتي، هنلاقيه. اسمه إيه؟» «يوسف. عنده تلات سنين، ولابس تيشيرت أزرق.»'},
+      {img:'assets/watercolor/souq/p07.jpg', text:'الراجل نده على الناس في السوق: «حد شاف ولد صغير بتيشيرت أزرق؟» وواحدة ست قالت: «أيوه! قاعد جنب عربية الفراولة وبيعيّط.»'},
+      {img:'assets/watercolor/souq/p08.jpg', text:'مَسْك جريت عليه. يوسف كان قاعد على الأرض، وشه أحمر وعينه مليانة. «يوسف! أنا هنا!» قالت مَسْك وحضنته.'},
+      {img:'assets/watercolor/souq/p09.jpg', text:'يوسف قال: «أنا خفت أوي.» مَسْك قالت: «وأنا كمان خفت. بس إحنا لقينا بعض.» وشكرت الراجل والست: «شكراً إنكوا ساعدتوني.»'},
+      {img:'assets/watercolor/souq/p10.jpg', text:'وماما وصلت وهي بتدوّر، ولما شافتهم شهقت وحضنتهم الاتنين. بعد كده، يوسف بقى يمشي وإيده في إيد مَسْك طول الطريق.'}
+    ],
+    moral: 'إيدك في إيد اللي معاك، ولو ضعت كلّم حد كبير موثوق.'
+  },
   mesk: {
     title: 'مَسْك والقطة البيضا',
     pages: [
@@ -69,7 +85,7 @@ const STORIES = {
 const qs = new URLSearchParams(location.search);
 const key = STORIES[qs.get('s')] ? qs.get('s') : 'mesk';
 const story = STORIES[key];
-const other = 'mesk';
+const other = 'souq';
 
 const _p0 = parseInt(qs.get('p')||'1',10);
 let i = Math.min(Math.max((isNaN(_p0)?1:_p0)-1, 0), story.pages.length-1);
@@ -114,7 +130,7 @@ function finish(){
     '<div class="big">🎉</div><h2>خلصنا القصة!</h2>' +
     '<div class="moral">' + story.moral + '</div>' +
     '<a class="btn btn-primary" href="story.html?s=' + key + '">🔁 اقرأ تاني</a>' +
-    '<a class="btn btn-teal" href="index.html#stories">📚 كل القصص</a>' +
+    '<a class="btn btn-teal" href="story.html?s=' + other + '">📖 الحكاية التانية</a>' +
     '<a class="btn btn-ghost" href="index.html#games">🧩 العب لعبة</a></div>';
   window.scrollTo({top:0, behavior:'smooth'});
   good();

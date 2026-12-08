@@ -138,3 +138,27 @@ footer .ver{display:inline-block;background:#fff;border-radius:999px;padding:4px
 .swatch:active{transform:translateY(3px)}
 .swatch.right{box-shadow:0 0 0 6px #1D7A45 inset}
 .swatch.wrong{opacity:.45}
+
+/* ---------- لعبة الجمع ---------- */
+.levelbar{display:flex;align-items:center;gap:10px;margin:6px 4px 0;font-weight:800;font-size:14px;color:var(--ink-soft)}
+.levelbar .bar{flex:1;height:10px;background:#EFE7D8;border-radius:999px;overflow:hidden}
+.levelbar .bar i{display:block;height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .3s}
+.sum{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  background:#FFFCF4;border-radius:22px;padding:16px 10px;margin-top:12px;min-height:110px}
+.sum .grp{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:46%}
+.sum .grp span{font-size:30px;line-height:1}
+.sum .plus{font-size:34px;font-weight:800;color:var(--ink-soft)}
+
+/* ---------- لعبة الذاكرة ---------- */
+.mem-grid{display:grid;gap:10px;margin-top:8px}
+.mem{position:relative;aspect-ratio:1/1;border-radius:18px;border:0;cursor:pointer;
+  background:#FFFCF4;box-shadow:0 5px 0 rgba(59,42,31,.12);display:grid;place-items:center;
+  font-size:34px;transition:transform .12s;transform-style:preserve-3d}
+.mem .back,.mem .face{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;
+  transition:opacity .18s, transform .18s}
+.mem .back{background:#EAF7F4;color:#178C7E;font-weight:800;font-size:34px}
+.mem .face{opacity:0;transform:scale(.7);background:#fff}
+.mem.open .back,.mem.done .back{opacity:0}
+.mem.open .face,.mem.done .face{opacity:1;transform:scale(1)}
+.mem.done{background:#DFF7E8}
+.mem:active{transform:translateY(3px)}

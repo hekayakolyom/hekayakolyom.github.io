@@ -107,3 +107,13 @@
 /* flat: مربعات الألوان */
 [data-style="flat"] .swatch{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
 [data-style="flat"] .swatch:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+
+/* flat: لعبة الجمع */
+[data-style="flat"] .sum{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:#FFFCF4}
+[data-style="flat"] .levelbar .bar{border:2px solid var(--ink);background:#fff}
+
+/* flat: كروت الذاكرة */
+[data-style="flat"] .mem{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:#fff}
+[data-style="flat"] .mem .back{background:#EAF7F4;border-radius:14px}
+[data-style="flat"] .mem .face{background:#fff;border-radius:14px}
+[data-style="flat"] .mem:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
