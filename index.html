@@ -16,21 +16,16 @@
 <link rel="stylesheet" href="assets/style.css?v=3">
 <link rel="stylesheet" href="assets/themes.css?v=5">
 <script src="assets/refresh.js?v=4" defer></script>
-
 <style>
-html{scroll-behavior:smooth}
-.quicknav{position:sticky;top:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:10px;
-  padding:10px 4px 12px;margin:0 -4px;background:linear-gradient(#FFF6E9 70%,rgba(255,246,233,.75));
-  backdrop-filter:blur(6px)}
-.quicknav a{display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;
-  padding:12px 14px;text-decoration:none;color:var(--ink);font-weight:800;font-size:17px;
-  box-shadow:0 3px 0 rgba(59,42,31,.10);border:2px solid #FFE3C8;transition:transform .12s}
-.quicknav a:active{transform:translateY(2px)}
-.quicknav a .ico{font-size:26px;line-height:1}
-.quicknav a small{display:block;font-size:12px;font-weight:700;color:var(--ink-soft)}
-.quicknav a.g{background:#EFFBF9;border-color:#CBEFE9}
-.quicknav a.s{background:#FFF3E6;border-color:#FFDCC0}
-#stories,#games{scroll-margin-top:88px}
+.home-tiles{display:grid;gap:16px;margin:20px 0 12px}
+.home-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  text-decoration:none;color:var(--ink);border-radius:28px;padding:26px 18px;border:3px solid #FFE0C4;
+  background:#FFF7EC;box-shadow:0 6px 0 rgba(59,42,31,.08);transition:transform .12s}
+.home-tile:active{transform:translateY(3px)}
+.home-tile .ht-ico{font-size:52px;line-height:1}
+.home-tile .ht-title{font-size:26px;font-weight:800}
+.home-tile .ht-sub{font-size:15px;font-weight:700;color:var(--ink-soft)}
+.home-tile.games{background:#EFFBF9;border-color:#C6EEE8}
 </style>
 </head>
 <body>
@@ -41,138 +36,26 @@ html{scroll-behavior:smooth}
     <div class="brand">حكاية كل يوم<small>قصص مسك ويوسف والبيبي عمر — وألعاب صغيرة</small></div>
   </header>
 
-
-  <nav class="quicknav" aria-label="التنقل السريع">
-    <a class="s" href="#stories"><span class="ico">📚</span><span>القصص<small>٥ حكايات بالصوت</small></span></a>
-    <a class="g" href="#games"><span class="ico">🎮</span><span>الألعاب<small>٦ ألعاب تعليمية</small></span></a>
-  </nav>
-
   <section class="hero">
     <img src="assets/3d/mesk-youssef.jpg" alt="مسك ويوسف">
     <h1>أهلاً بيكوا في عالم مسك ويوسف والبيبي عمر 🎈</h1>
-    <p>قصص مصورة بالعامية وألعاب بسيطة بالإيد. من غير إعلانات، ومن غير نت كتير.</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="#stories">📖 اقرأ قصة</a>
-      <a class="btn btn-teal" href="#games">🧩 العب لعبة</a>
-    </div>
+    <p>حكايات بالصوت وألعاب تعليمية. من غير إعلانات.</p>
   </section>
 
-  <h2 class="sec-title" id="stories">📚 القصص المصورة</h2>
-  <div class="cards">
-    <article class="card">
-      <img class="cover" src="assets/watercolor/mesk-youssef.jpg" alt="مَسْك والقطة البيضا">
-      <div class="body">
-        <span class="chip">قصة ١</span>
-        <h3>مَسْك والقطة البيضا</h3>
-        <p>مَسْك لقت قطة صغيرة خايفة تحت الكنبة، وعملت حاجة حلوة عشان تساعدها.</p>
-        <a class="btn btn-primary full-btn" href="story.html?s=mesk">اقرأ القصة</a>
-      </div>
-    </article>
-    <article class="card">
-      <img class="cover" src="assets/watercolor/souq/p01.jpg" alt="مَسْك ويوسف في السوق">
-      <div class="body">
-        <span class="chip">قصة ٢</span>
-        <h3>مَسْك ويوسف في السوق</h3>
-        <p>يوسف ساب إيد مَسْك في السوق… ومَسْك عرفت تعمل إيه.</p>
-        <a class="btn btn-primary full-btn" href="story.html?s=souq">اقرأ القصة</a>
-      </div>
-    </article>
-    <article class="card">
-      <img class="cover" src="assets/watercolor/omar/p01.jpg" alt="عمر والدرج">
-      <div class="body">
-        <span class="chip">قصة ٣</span>
-        <h3>عمر والدرج</h3>
-        <p>عمر لقي مفتاح البيت… ومَسْك عرفت تاخده منه بالراحة.</p>
-        <a class="btn btn-primary full-btn" href="story.html?s=omar">اقرأ القصة</a>
-      </div>
-    </article>
-    <article class="card">
-      <img class="cover" src="assets/watercolor/youssef/p02.jpg" alt="يوسف مش عايز ينام">
-      <div class="body">
-        <span class="chip">قصة ٤</span>
-        <h3>يوسف مش عايز ينام</h3>
-        <p>يوسف مصمّم يفضل صاحي… ومَسْك عندها فكرة.</p>
-        <a class="btn btn-primary full-btn" href="story.html?s=youssef">اقرأ القصة</a>
-      </div>
-    </article>
-    <article class="card">
-      <img class="cover" src="assets/watercolor/ka3ka/p02.jpg" alt="مَسْك والكعكة">
-      <div class="body">
-        <span class="chip">قصة ٥</span>
-        <h3>مَسْك والكعكة</h3>
-        <p>كعكة كبيرة أوي… ومَسْك لقت لها أحلى حل.</p>
-        <a class="btn btn-primary full-btn" href="story.html?s=ka3ka">اقرأ القصة</a>
-      </div>
-    </article>
-    <article class="card">
-      <img class="cover" src="assets/flat/mesk-youssef.jpg" alt="قصص جديدة">
-      <div class="body">
-        <span class="chip">قريبًا</span>
-        <h3>حكاية جديدة كل يوم</h3>
-        <p>مسك ويوسف في مغامرة جديدة — بنجهزها دلوقتي.</p>
-        <a class="btn btn-ghost full-btn" href="#">قريبًا</a>
-      </div>
-    </article>
-  </div>
-    </article>
-  </div>
-
-  <h2 class="sec-title" id="games">🎮 الألعاب</h2>
-  <div class="cards">
-    <a class="game-card" href="game-shapes.html">
-      <span class="game-ico">🧩</span>
-      <span>
-        <h3>وصّل الشكل</h3>
-        <p>٣ مستويات: ٤ أشكال، وبعدين ٦، وبعدين أشكال مقلوبة</p>
-      </span>
-      <span class="go">العب</span>
+  <div class="home-tiles">
+    <a class="home-tile stories" href="stories.html">
+      <span class="ht-ico">📚</span>
+      <span class="ht-title">القصص</span>
+      <span class="ht-sub">٥ حكايات بالصوت</span>
     </a>
-    <a class="game-card" href="game-add.html">
-      <span class="game-ico">🧮</span>
-      <span>
-        <h3>اجمع مع مسك</h3>
-        <p>جمع بسيط بالصور، ٣ مستويات</p>
-      </span>
-      <span class="go">العب</span>
-    </a>
-    <a class="game-card" href="game-memory.html">
-      <span class="game-ico">🧠</span>
-      <span>
-        <h3>لعبة الذاكرة</h3>
-        <p>افتح كرتين وشوف نفس الشكل</p>
-      </span>
-      <span class="go">العب</span>
-    </a>
-    <a class="game-card" href="game-odd.html">
-      <span class="game-ico">🔍</span>
-      <span>
-        <h3>لاقي المختلف</h3>
-        <p>دوس على الحاجة اللي شكلها مختلف</p>
-      </span>
-      <span class="go">العب</span>
-    </a>
-    <a class="game-card" href="game-colors.html">
-      <span class="game-ico">🎨</span>
-      <span>
-        <h3>الألوان</h3>
-        <p>اختار اللون الصح من الأربعة</p>
-      </span>
-      <span class="go">العب</span>
-    </a>
-    <a class="game-card" href="game-count.html">
-      <span class="game-ico">🔢</span>
-      <span>
-        <h3>عدّ مع مسك</h3>
-        <p>دوس على كل حاجة وعدّها — ٣ مستويات</p>
-      </span>
-      <span class="go">العب</span>
+    <a class="home-tile games" href="games.html">
+      <span class="ht-ico">🎮</span>
+      <span class="ht-title">الألعاب</span>
+      <span class="ht-sub">٦ ألعاب تعليمية</span>
     </a>
   </div>
 
-  <footer>
-    نسخة تجريبية للمراجعة — من غير إعلانات<br>
-    <span class="ver">v1</span>
-  </footer>
+  <footer><span class="ver">v2</span></footer>
 </div>
 </body>
 </html>
