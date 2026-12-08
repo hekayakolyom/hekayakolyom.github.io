@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-style="flat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFF6E9">
+<title>رتّب الحكاية — حكاية كل يوم</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/themes.css?v=5">
+<script src="assets/refresh.js?v=4" defer></script>
+<link rel="stylesheet" href="assets/game-kit.css">
+<script src="assets/game-kit.js"></script>
+<script>window.GK=window.GK||{sfx:{tap:function(){},pop:function(){},correct:function(){},wrong:function(){},streak:function(){},star:function(){},win:function(){},lose:function(){}},voice:function(){},haptic:function(){},confetti:function(){},best:function(){return 0},setBest:function(){return false},reward:function(){},banner:function(){},intro:function(o){if(o&&o.onStart)o.onStart();},soundButton:function(){var b=document.createElement('button');b.className='btn btn-ghost btn-sm';b.textContent='🔊';return b;},stars:function(){return ''}};</script>
+<style>
+.ord-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.ord{background:#fff;border-radius:22px;padding:14px 8px;text-align:center;border:3px solid #EFE3D2;
+  box-shadow:0 4px 0 rgba(59,42,31,.07);transition:transform .12s,border-color .12s}
+.ord:active{transform:translateY(2px)}
+.ord .em{font-size:40px;line-height:1.1}
+.ord .lbl{font-size:14px;font-weight:800;margin-top:4px}
+.ord.done{border-color:#9FE3D7;background:#F0FCF9;pointer-events:none}
+.ord.done .em{opacity:.65}
+.ord .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:999px;
+  background:var(--teal);color:#fff;font-weight:800;font-size:14px;margin-top:6px;opacity:0}
+.ord.done .num{opacity:1}
+.ord.wrong{animation:shk .32s}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.q{font-size:20px;font-weight:800;text-align:center;margin:2px 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="games.html"><img class="logo" src="favicon.svg" alt="الألعاب"></a>
+    <div class="brand">رتّب الحكاية<small>دوس على الخطوات بالترتيب الصح</small></div>
+    <span id="sndSlot"></span>
+    <a class="btn btn-ghost btn-sm back-btn" href="games.html">🎮</a>
+  </header>
+
+  <div class="scorebar"><span>⭐</span><span class="stars" id="score">٠ من ٦</span></div>
+  <div class="levelbar"><span id="lvl">المستوى ١</span><span class="bar"><i id="bar"></i></span></div>
+
+  <div class="panel" id="panel">
+    <p class="q" id="q">إيه اللي بيحصل الأول؟</p>
+    <div class="ord-wrap" id="board"></div>
+  </div>
+
+  <div id="doneBox"></div>
+  <footer><span class="ver">v1</span></footer>
+</div>
+
+<script>
+var streak = 0;
+const TOTAL = 6;
+
+const SEQS = [
+  {title:'الفراشة', items:[
+    {e:'🥚', t:'بيضة'}, {e:'🐛', t:'كاتربيلر'}, {e:'🦋', t:'فراشة'}]},
+  {title:'المطر', items:[
+    {e:'☁️', t:'سحاب'}, {e:'🌧️', t:'مطر'}, {e:'🌈', t:'قوس قزح'}]},
+  {title:'الكعكة', items:[
+    {e:'🌾', t:'دقيق'}, {e:'🥚', t:'بيض'}, {e:'🥣', t:'نخلط'}, {e:'🎂', t:'الكعكة جاهزة'}]},
+  {title:'الصبح', items:[
+    {e:'🌞', t:'نصحى'}, {e:'🪥', t:'نغسل سناننا'}, {e:'🥛', t:'نفطر'}, {e:'👟', t:'نلبس وننزل'}]},
+  {title:'الزرعة', items:[
+    {e:'🌰', t:'بذرة'}, {e:'🕳️', t:'نحفر'}, {e:'💧', t:'نروي'}, {e:'🌱', t:'نبتة صغيرة'}, {e:'🌻', t:'وردة'}]},
+  {title:'قبل النوم', items:[
+    {e:'🧸', t:'نلمّ اللعب'}, {e:'🛁', t:'نستحمى'}, {e:'🪥', t:'نغسل سناننا'}, {e:'📖', t:'حكاية'}, {e:'😴', t:'ننام'}]}
+];
+
+const board = document.getElementById('board');
+const q = document.getElementById('q');
+const scoreEl = document.getElementById('score');
+const lvlEl = document.getElementById('lvl');
+const barEl = document.getElementById('bar');
+const panel = document.getElementById('panel');
+const doneBox = document.getElementById('doneBox');
+
+let round = 0, score = 0, mistakes = 0, next = 0, locked = false, queue = [];
+
+function ar(n){ return String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function levelOf(r){ return r < 2 ? 1 : (r < 4 ? 2 : 3); }
+
+function newRound(){
+  locked = false; next = 0;
+  const lvl = levelOf(round);
+  if (!queue.length){
+    const pool = SEQS.filter(s => s.items.length === lvl + 2);
+    queue = shuffle(pool.length ? pool : SEQS);
+  }
+  const seq = queue.pop() || SEQS[0];
+  q.textContent = 'رتّب: ' + seq.title;
+  lvlEl.textContent = 'المستوى ' + ar(lvl);
+  barEl.style.width = Math.round((round / TOTAL) * 100) + '%';
+
+  board.innerHTML = '';
+  shuffle(seq.items.map((it, i) => ({it, i}))).forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'ord';
+    b.innerHTML = '<div class="em">' + o.it.e + '</div><div class="lbl">' + o.it.t + '</div><div class="num"></div>';
+    b.addEventListener('click', () => pick(b, o.i));
+    board.appendChild(b);
+  });
+}
+
+function pick(el, idx){
+  if (locked || el.classList.contains('done')) return;
+  if (idx === next){
+    el.classList.add('done');
+    el.querySelector('.num').textContent = ar(next + 1);
+    next++;
+    GK.sfx.tap();
+    GK.haptic(12);
+    if (next === board.children.length){
+      locked = true;
+      score++;
+      scoreEl.textContent = ar(score) + ' من ' + ar(TOTAL);
+      GK.sfx.correct();
+      GK.voice('bravo');
+      round++;
+      setTimeout(() => { if (round >= TOTAL) win(); else newRound(); }, 750);
+    }
+  } else {
+    mistakes++;
+    streak = 0;
+    el.classList.add('wrong');
+    setTimeout(() => el.classList.remove('wrong'), 340);
+    GK.sfx.wrong();
+    GK.voice('tryagain');
+  }
+}
+
+function win(){
+  panel.style.display = 'none';
+  barEl.style.width = '100%';
+  GK.sfx.win(); GK.confetti(); GK.voice('win');
+  const st = mistakes <= 1 ? 3 : (mistakes <= 3 ? 2 : 1);
+  doneBox.innerHTML = '<div class="done-card"><div class="big">🎉</div>' +
+    '<h2>رتّبت كل الحكايات!</h2>' +
+    '<div class="moral">' + GK.stars(st) + '<br>' + ar(score) + ' من ' + ar(TOTAL) + ' صح، و' + ar(mistakes) + ' غلطة</div>' +
+    '<button class="btn btn-primary" onclick="restart()">🔁 العب تاني</button>' +
+    '<a class="btn btn-teal" href="game-puzzle.html">🧩 بازل الصور</a>' +
+    '<a class="btn btn-ghost" href="games.html">🎮 كل الألعاب</a></div>';
+  GK.reward(doneBox.querySelector('.done-card'), 'order', score * 10 - mistakes * 2, 'نقطة');
+}
+
+function restart(){
+  round = 0; score = 0; mistakes = 0; queue = [];
+  scoreEl.textContent = '٠ من ' + ar(TOTAL);
+  panel.style.display = '';
+  doneBox.innerHTML = '';
+  newRound();
+}
+
+document.getElementById('sndSlot').appendChild(GK.soundButton());
+GK.intro({emoji:'🔢', title:'رتّب الحكاية', goal:'دوس على الخطوات بالترتيب: الأول، وبعده، ولحد الآخر.',
+  best: GK.best('order') || '', onStart: newRound});
+</script>
+</body>
+</html>
