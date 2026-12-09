@@ -2,7 +2,7 @@
    بيخزّن الموقع كله على التليفون أول زيارة، وبعد كده الصفحات والقصص والصوت
    كلها بتفتح من غير نت. لو غيّرت صور أو أصوات أو صفحات: شغّل
    python3 _tools/build_sw.py  (بيحدّث قائمة الملفات والنسخة لوحده) */
-const VERSION = 'hff2d1adbf8';
+const VERSION = 'hff6743e2fd';
 const CACHE = 'hekaya-' + VERSION;
 
 /* كل ملفات الموقع — بتتحدّث أوتوماتيك بـ _tools/build_sw.py */
@@ -39,6 +39,16 @@ const PRECACHE = [
 'assets/audio/omar/p08.mp3',
 'assets/audio/omar/p09.mp3',
 'assets/audio/omar/p10.mp3',
+'assets/audio/rain/p01.mp3',
+'assets/audio/rain/p02.mp3',
+'assets/audio/rain/p03.mp3',
+'assets/audio/rain/p04.mp3',
+'assets/audio/rain/p05.mp3',
+'assets/audio/rain/p06.mp3',
+'assets/audio/rain/p07.mp3',
+'assets/audio/rain/p08.mp3',
+'assets/audio/rain/p09.mp3',
+'assets/audio/rain/p10.mp3',
 'assets/audio/souq/p01.mp3',
 'assets/audio/souq/p02.mp3',
 'assets/audio/souq/p03.mp3',
@@ -123,6 +133,16 @@ const PRECACHE = [
 'assets/watercolor/p08.jpg',
 'assets/watercolor/p09.jpg',
 'assets/watercolor/p10.jpg',
+'assets/watercolor/rain/p01.jpg',
+'assets/watercolor/rain/p02.jpg',
+'assets/watercolor/rain/p03.jpg',
+'assets/watercolor/rain/p04.jpg',
+'assets/watercolor/rain/p05.jpg',
+'assets/watercolor/rain/p06.jpg',
+'assets/watercolor/rain/p07.jpg',
+'assets/watercolor/rain/p08.jpg',
+'assets/watercolor/rain/p09.jpg',
+'assets/watercolor/rain/p10.jpg',
 'assets/watercolor/souq/p01.jpg',
 'assets/watercolor/souq/p02.jpg',
 'assets/watercolor/souq/p03.jpg',
