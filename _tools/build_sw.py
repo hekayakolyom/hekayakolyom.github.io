@@ -16,6 +16,9 @@ TYPES = {'.html', '.css', '.js', '.png', '.jpg', '.jpeg', '.svg', '.webp',
          '.mp3', '.woff2', '.webmanifest', '.ico', '.json'}
 
 
+SKIP_EXT = {'.jpg', '.jpeg'}  # الصور القديمة اتشالت، مفيش داعي تتحفظ أوفلاين
+
+
 def collect():
     files = []
     for p in sorted(ROOT.rglob('*')):
@@ -24,7 +27,7 @@ def collect():
         rel = p.relative_to(ROOT).as_posix()
         if rel in SKIP_TOP or rel.startswith('_tools/'):
             continue
-        if p.suffix.lower() in TYPES:
+        if p.suffix.lower() in TYPES and p.suffix.lower() not in SKIP_EXT:
             files.append((rel, p.stat().st_size))
     return files
 
