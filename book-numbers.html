@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-style="flat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFF9EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="حكاية كل يوم">
+<title>كتاب الأرقام — حكاية كل يوم</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/fonts.css?v=1">
+<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/themes.css?v=5">
+<script src="assets/refresh.js?v=4" defer></script>
+<style>
+.book{background:#fff;border-radius:26px;padding:18px 16px 14px;box-shadow:0 8px 0 rgba(59,42,31,.08);
+  border:3px solid #FFE0C4;margin-top:12px;animation:bp .3s ease both}
+@keyframes bp{from{opacity:.3;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.book .num{font-size:104px;font-weight:800;line-height:1;text-align:center;color:#FF8A3D;
+  text-shadow:0 4px 0 rgba(255,138,61,.18)}
+.book .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0 6px}
+.book .row span{font-size:42px;line-height:1;animation:pop .3s ease both}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.book .word{text-align:center;font-size:34px;font-weight:800;color:#3B2A1F;margin-top:4px}
+.book .hint{text-align:center;font-size:16px;font-weight:700;color:#8A7563;margin-top:2px}
+.book .hear{display:block;margin:12px auto 4px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dot{width:9px;height:9px;border-radius:50%;background:#EADFCF}
+.dot.on{background:#FF8A3D;width:22px;border-radius:999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="index.html"><img class="logo" src="favicon.svg" alt="الرئيسية"></a>
+    <div class="brand">كتاب الأرقام<small>من ١ لـ ١٠ بالصوت</small></div>
+    <a class="btn btn-ghost btn-sm back-btn" href="books.html">📘</a>
+  </header>
+
+  <div class="book" id="book"></div>
+  <div class="dots" id="dots"></div>
+
+  <div class="nav" id="nav">
+    <button class="btn btn-ghost" id="prev">→ السابق</button>
+    <button class="btn btn-primary" id="next">التالي ←</button>
+  </div>
+
+  <div id="doneBox"></div>
+  <footer><span class="ver">v1</span></footer>
+</div>
+
+<script>
+const NUMS = [["01", "واحد", "تفاحة واحدة", "تفاحة", "🍎"], ["02", "اتنين", "بطتين", "بطة", "🦆"], ["03", "تلاتة", "تلات نجوم", "نجمة", "⭐"], ["04", "أربعة", "أربع بالونات", "بالونة", "🎈"], ["05", "خمسة", "خمس وردات", "وردة", "🌹"], ["06", "ستة", "ست فراولات", "فراولة", "🍓"], ["07", "سبعة", "سبع أسماك", "سمكة", "🐟"], ["08", "تمانية", "تمان قلوب", "قلب", "❤️"], ["09", "تسعة", "تسع نحلات", "نحلة", "🐝"], ["10", "عشرة", "عشر فراشات", "فراشة", "🦋"]];
+const book = document.getElementById('book');
+const dots = document.getElementById('dots');
+const nav = document.getElementById('nav');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+const doneBox = document.getElementById('doneBox');
+let i = 0;
+
+NUMS.forEach(() => {
+  const d = document.createElement('span');
+  d.className = 'dot';
+  dots.appendChild(d);
+});
+
+function ar(n){ return String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]); }
+
+function tone(f, dur, type, delay){
+  try{
+    const actx = tone._a || (tone._a = new (window.AudioContext || window.webkitAudioContext)());
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'sine'; o.frequency.value = f;
+    o.connect(g); g.connect(actx.destination);
+    const t = actx.currentTime + (delay || 0);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.1, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.start(t); o.stop(t + dur + 0.02);
+  }catch(e){}
+}
+
+function render(){
+  const d = NUMS[i];
+  let row = '';
+  for (let k = 0; k < i + 1; k++) row += '<span style="animation-delay:' + (k * 60) + 'ms">' + d[4] + '</span>';
+  book.innerHTML = '<div class="num">' + d[1] + '</div>' +
+    '<div class="row">' + row + '</div>' +
+    '<div class="word">' + d[1] + ' — ' + d[2] + '</div>' +
+    '<div class="hint">' + (i + 1) + ' من ' + NUMS.length + '</div>' +
+    '<button class="btn btn-teal hear" id="hear">🔊 اسمع</button>';
+  document.getElementById('hear').onclick = () => play();
+  [...dots.children].forEach((el, k) => el.className = 'dot' + (k === i ? ' on' : ''));
+  prev.disabled = i === 0;
+  next.textContent = i === NUMS.length - 1 ? 'خلصت الكتاب 🎉' : 'التالي ←';
+}
+
+let au = null;
+function play(){
+  try{
+    au = au || new Audio();
+    au.src = 'assets/audio/numbers/' + NUMS[i][0] + '.mp3';
+    au.currentTime = 0;
+    au.play().catch(() => {});
+  }catch(e){}
+}
+
+function finish(){
+  nav.style.display = 'none';
+  book.style.display = 'none';
+  dots.style.display = 'none';
+  doneBox.innerHTML = '<div class="done-card"><div class="big">🎉</div>' +
+    '<h2>خلصنا كتاب الأرقام!</h2>' +
+    '<div class="moral">١ … ١٠ — إنت عرفت تعدّ لوحدك.</div>' +
+    '<a class="btn btn-primary" href="book-numbers.html">🔁 اقرأ تاني</a>' +
+    '<a class="btn btn-teal" href="game-letters.html">🔤 العب حروف مسك</a>' +
+    '<a class="btn btn-ghost" href="books.html">📘 كل الكتب</a></div>';
+  [523, 659, 784, 1047].forEach((f, k) => tone(f, .2, 'sine', k * 0.11));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+next.addEventListener('click', () => {
+  if (i === NUMS.length - 1){ finish(); return; }
+  i++; render();
+});
+prev.addEventListener('click', () => { if (i > 0){ i--; render(); } });
+
+let x0 = null;
+document.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0;
+  if (Math.abs(dx) > 50) { dx < 0 ? next.click() : prev.click(); }
+  x0 = null;
+}, { passive: true });
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') next.click();
+  if (e.key === 'ArrowRight') prev.click();
+});
+
+render();
+</script>
+</body>
+</html>

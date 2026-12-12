@@ -18,8 +18,7 @@
 <link rel="stylesheet" href="assets/style.css?v=3">
 <link rel="stylesheet" href="assets/themes.css?v=5">
 <link rel="stylesheet" href="assets/game-kit.css">
-<script src="assets/refresh.js?v=4" defer>document.getElementById('sndSlot').appendChild(GK.soundButton());
-</script>
+<script src="assets/refresh.js?v=4" defer></script>
 <script src="assets/game-kit.js"></script>
 <script>window.GK=window.GK||{sfx:{tap:function(){},pop:function(){},correct:function(){},wrong:function(){},streak:function(){},star:function(){},win:function(){},lose:function(){}},voice:function(){},haptic:function(){},confetti:function(){},best:function(){return 0},setBest:function(){return false},reward:function(){},banner:function(){},intro:function(o){if(o&&o.onStart)o.onStart();},soundButton:function(){var b=document.createElement('button');b.className='btn btn-ghost btn-sm';b.textContent='🔊';return b;},stars:function(){return ''}};</script>
 <style>
@@ -216,6 +215,7 @@ function tone(f, dur, type, delay){
 }
 
 GK.intro({emoji:'🔢', title:'عدّ مع مسك', goal:'دوس على كل حاجة وعدّها، وبعدين اختار الرقم.', best: GK.best('count') || '', onStart: function(){ newRound(); }});
+document.getElementById('sndSlot').appendChild(GK.soundButton());
 </script>
 </body>
 </html>

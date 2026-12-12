@@ -10,7 +10,8 @@ import hashlib, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SW = ROOT / 'sw.js'
-SKIP_TOP = {'README.md', '.nojekyll', 'sw.js', '.gitignore'}
+SKIP_TOP = {'README.md', '.nojekyll', 'sw.js', '.gitignore',
+            'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'}
 TYPES = {'.html', '.css', '.js', '.png', '.jpg', '.jpeg', '.svg', '.webp',
          '.mp3', '.woff2', '.webmanifest', '.ico', '.json'}
 
