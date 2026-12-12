@@ -91,10 +91,10 @@ function render(){
   const d = NUMS[i];
   let row = '';
   for (let k = 0; k < i + 1; k++) row += '<span style="animation-delay:' + (k * 60) + 'ms">' + d[4] + '</span>';
-  book.innerHTML = '<div class="num">' + d[1] + '</div>' +
+  book.innerHTML = '<div class="num">' + ar(i + 1) + '</div>' +
     '<div class="row">' + row + '</div>' +
-    '<div class="word">' + d[1] + ' — ' + d[2] + '</div>' +
-    '<div class="hint">' + (i + 1) + ' من ' + NUMS.length + '</div>' +
+    '<div class="word">' + d[1] + '</div>' +
+    '<div class="hint">' + d[2] + ' · ' + ar(i + 1) + ' من ' + ar(NUMS.length) + '</div>' +
     '<button class="btn btn-teal hear" id="hear">🔊 اسمع</button>';
   document.getElementById('hear').onclick = () => play();
   [...dots.children].forEach((el, k) => el.className = 'dot' + (k === i ? ' on' : ''));
