@@ -102,17 +102,41 @@ function render(){
   next.textContent = i === NUMS.length - 1 ? 'خلصت الكتاب 🎉' : 'التالي ←';
 }
 
-let au = null;
+let au = null, autoTimer = null, armed = false;
+au = new Audio();
+au.preload = 'auto';
+au.addEventListener('ended', () => {
+  if (i >= NUMS.length - 1) return;          // آخر صفحة: نقف
+  autoTimer = setTimeout(() => { i++; render(); play(); }, 2000);   // ٢ ثانية وبعدها الصفحة اللي بعدها
+});
 function play(){
   try{
-    au = au || new Audio();
     au.src = 'assets/audio/numbers/' + NUMS[i][0] + '.mp3';
     au.currentTime = 0;
-    au.play().catch(() => {});
-  }catch(e){}
+    const pr = au.play();
+    if (pr && pr.catch) pr.catch(() => arm());
+  }catch(e){ arm(); }
+}
+/* لو المتصفح رفض التشغيل التلقائي قبل أي لمسة، نشغّل أول ما الطفل يلمس الشاشة */
+function arm(){
+  if (armed) return;
+  armed = true;
+  const h = () => {
+    document.removeEventListener('pointerdown', h);
+    document.removeEventListener('keydown', h);
+    armed = false;
+    play();
+  };
+  document.addEventListener('pointerdown', h);
+  document.addEventListener('keydown', h);
+}
+function stopAudio(){
+  if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+  try { au.pause(); } catch (e) {}
 }
 
 function finish(){
+  stopAudio();
   nav.style.display = 'none';
   book.style.display = 'none';
   dots.style.display = 'none';
@@ -127,10 +151,11 @@ function finish(){
 }
 
 next.addEventListener('click', () => {
+  stopAudio();
   if (i === NUMS.length - 1){ finish(); return; }
-  i++; render();
+  i++; render(); play();
 });
-prev.addEventListener('click', () => { if (i > 0){ i--; render(); } });
+prev.addEventListener('click', () => { stopAudio(); if (i > 0){ i--; render(); play(); } });
 
 let x0 = null;
 document.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
@@ -146,6 +171,7 @@ document.addEventListener('keydown', e => {
 });
 
 render();
+play();
 </script>
 </body>
 </html>
