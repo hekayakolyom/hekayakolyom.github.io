@@ -2,7 +2,7 @@
    بيخزّن الموقع كله على التليفون أول زيارة، وبعد كده الصفحات والقصص والصوت
    كلها بتفتح من غير نت. لو غيّرت صور أو أصوات أو صفحات: شغّل
    python3 _tools/build_sw.py  (بيحدّث قائمة الملفات والنسخة لوحده) */
-const VERSION = 'h2b422462a7';
+const VERSION = 'hc0d5fc0bf5';
 const CACHE = 'hekaya-' + VERSION;
 
 /* كل ملفات الموقع — بتتحدّث أوتوماتيك بـ _tools/build_sw.py */
@@ -190,6 +190,14 @@ const PRECACHE = [
 'assets/audio/youssef/p08.mp3',
 'assets/audio/youssef/p09.mp3',
 'assets/audio/youssef/p10.mp3',
+'assets/draw/butterfly.webp',
+'assets/draw/car.webp',
+'assets/draw/cat.webp',
+'assets/draw/fish.webp',
+'assets/draw/flower.webp',
+'assets/draw/house.webp',
+'assets/draw/icecream.webp',
+'assets/draw/mesk.webp',
 'assets/flat/mesk-youssef.webp',
 'assets/fonts/baloo-500-arabic.woff2',
 'assets/fonts/baloo-500-latin.woff2',
@@ -316,6 +324,8 @@ const PRECACHE = [
 'assets/watercolor/youssef/p10.webp',
 'book-numbers.html',
 'books.html',
+'color.html',
+'coloring.html',
 'favicon-32.png',
 'favicon.svg',
 'game-add.html',

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-style="flat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFF9EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="حكاية كل يوم">
+<title>الرسم والتلوين — حكاية كل يوم</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/fonts.css?v=1">
+<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/themes.css?v=5">
+<script src="assets/refresh.js?v=4" defer></script>
+<style>
+.draw-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.draw-card{background:#fff;border:3px solid #FFE0C4;border-radius:22px;overflow:hidden;text-decoration:none;
+  color:var(--ink);box-shadow:0 5px 0 rgba(59,42,31,.07);display:flex;flex-direction:column}
+.draw-card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff;border-bottom:3px solid #FFE0C4}
+.draw-card b{display:block;text-align:center;padding:8px 6px;font-size:17px}
+@media (min-width:560px){ .draw-grid{grid-template-columns:repeat(3,1fr)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="index.html"><img class="logo" src="favicon.svg" alt="الرئيسية"></a>
+    <div class="brand">الرسم والتلوين<small>لوّن بإيدك أو ارسم من الأول</small></div>
+    <a class="btn btn-ghost btn-sm back-btn" href="index.html">🏠 الرئيسية</a>
+  </header>
+
+  <h2 class="sec-title" id="draw">🖍️ صفحات التلوين</h2>
+  <div class="draw-grid" id="grid"></div>
+
+  <footer><span class="ver">v1</span></footer>
+</div>
+<script>
+const DRAWINGS = [["cat", "قطة", "🐱"], ["fish", "سمكة", "🐟"], ["butterfly", "فراشة", "🦋"], ["car", "عربية", "🚗"], ["flower", "وردة", "🌹"], ["house", "بيت", "🏠"], ["icecream", "آيس كريم", "🍦"], ["mesk", "مَسْك", "👧"]];
+document.getElementById('grid').innerHTML = DRAWINGS.map(d =>
+  '<a class="draw-card" href="color.html?d=' + d[0] + '">' +
+    '<img src="assets/draw/' + d[0] + '.webp" alt="' + d[1] + '" loading="lazy">' +
+    '<b>' + d[2] + ' ' + d[1] + '</b>' +
+  '</a>').join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-style="flat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFF9EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="حكاية كل يوم">
+<title>لوّن — حكاية كل يوم</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/fonts.css?v=1">
+<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/themes.css?v=5">
+<script src="assets/refresh.js?v=4" defer></script>
+<style>
+.palette{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 8px}
+.sw{width:42px;height:42px;border-radius:14px;border:3px solid #fff;box-shadow:0 3px 0 rgba(59,42,31,.15);cursor:pointer}
+.sw.on{outline:4px solid #3B2A1F;outline-offset:2px}
+.board{background:#fff;border:3px solid #FFE0C4;border-radius:22px;padding:8px;box-shadow:0 6px 0 rgba(59,42,31,.08);margin-top:6px;touch-action:none}
+canvas{width:100%;height:auto;display:block;border-radius:14px;background:#fff;cursor:crosshair}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tools .btn{width:100%}
+.modes{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.modes .btn.on{background:#25B3A3;color:#fff;border-color:#25B3A3}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="index.html"><img class="logo" src="favicon.svg" alt="الرئيسية"></a>
+    <div class="brand" id="title">لوّن<small id="sub">اختار لون ودوس على الرسمة</small></div>
+    <a class="btn btn-ghost btn-sm back-btn" href="coloring.html">🖍️</a>
+  </header>
+
+  <div class="modes">
+    <button class="btn btn-ghost btn-sm on" id="mFill">🎨 تلوين</button>
+    <button class="btn btn-ghost btn-sm" id="mBrush">✏️ قلم</button>
+  </div>
+
+  <div class="palette" id="palette"></div>
+
+  <div class="board"><canvas id="cv"></canvas></div>
+
+  <div class="tools">
+    <button class="btn btn-ghost" id="undo">↩️ رجّع</button>
+    <button class="btn btn-ghost" id="clear">🧽 امسح الكل</button>
+    <button class="btn btn-teal" id="save">💾 احفظ الصورة</button>
+    <button class="btn btn-primary" id="print">🖨️ اطبع</button>
+  </div>
+
+  <footer><span class="ver">v1</span></footer>
+</div>
+
+<script>
+const DRAWINGS = [["cat", "قطة", "🐱"], ["fish", "سمكة", "🐟"], ["butterfly", "فراشة", "🦋"], ["car", "عربية", "🚗"], ["flower", "وردة", "🌹"], ["house", "بيت", "🏠"], ["icecream", "آيس كريم", "🍦"], ["mesk", "مَسْك", "👧"]];
+const COLORS = ['#FF4D4D','#FF8A3D','#FFC93C','#7ED957','#25B3A3','#3FA9F5','#7C6BD6','#FF6F91',
+                '#8B5E3C','#3B2A1F','#FFFFFF','#FFD9E6','#BFF0E6','#FFF3B0'];
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d', { willReadFrequently: true });
+const qs = new URLSearchParams(location.search);
+const id = DRAWINGS.some(d => d[0] === qs.get('d')) ? qs.get('d') : 'cat';
+const info = DRAWINGS.find(d => d[0] === id);
+const SIZE = 760;
+cv.width = SIZE; cv.height = SIZE;
+document.getElementById('title').firstChild.textContent = 'لوّن ' + info[1];
+document.title = 'لوّن ' + info[1] + ' — حكاية كل يوم';
+
+let color = '#FF4D4D';
+let mode = 'fill';
+let brush = 26;
+let history = [];
+let base = null;
+
+const img = new Image();
+img.onload = () => { base = document.createElement('canvas'); base.width = SIZE; base.height = SIZE;
+  base.getContext('2d').drawImage(img, 0, 0, SIZE, SIZE); reset(); };
+img.src = 'assets/draw/' + id + '.webp';
+
+function reset(){
+  if (!base) return;
+  ctx.clearRect(0, 0, SIZE, SIZE);
+  ctx.drawImage(base, 0, 0);
+  history = [];
+}
+function snap(){
+  try { history.push(ctx.getImageData(0, 0, SIZE, SIZE)); if (history.length > 12) history.shift(); } catch (e) {}
+}
+
+/* لوحة الألوان */
+const pal = document.getElementById('palette');
+COLORS.forEach((c, k) => {
+  const b = document.createElement('button');
+  b.className = 'sw' + (k === 0 ? ' on' : '');
+  b.style.background = c;
+  b.setAttribute('aria-label', 'لون');
+  b.onclick = () => {
+    color = c;
+    [...pal.children].forEach((x, i) => x.classList.toggle('on', i === k));
+    if (mode === 'brush') {} // keep mode
+  };
+  pal.appendChild(b);
+});
+
+/* تلوين منطقة (flood fill) */
+function hexToRgb(h){
+  return [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+}
+function fillAt(px, py){
+  if (px < 0 || py < 0 || px >= SIZE || py >= SIZE) return;
+  const im = ctx.getImageData(0, 0, SIZE, SIZE);
+  const d = im.data;
+  const start = (py * SIZE + px) * 4;
+  const tr = d[start], tg = d[start+1], tb = d[start+2];
+  if (0.299*tr + 0.587*tg + 0.114*tb < 170) return;   // داس على الخط
+  const [fr, fg, fb] = hexToRgb(color);
+  const seen = new Uint8Array(SIZE * SIZE);
+  const stack = [py * SIZE + px];
+  const tol = 210; // مجموع فروق القنوات المسموح
+  while (stack.length){
+    const p = stack.pop();
+    if (seen[p]) continue;
+    seen[p] = 1;
+    const i = p * 4;
+    const lum = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+    if (lum < 170) continue;
+    if (Math.abs(d[i]-tr) + Math.abs(d[i+1]-tg) + Math.abs(d[i+2]-tb) > tol) continue;
+    d[i] = fr; d[i+1] = fg; d[i+2] = fb; d[i+3] = 255;
+    const x = p % SIZE, y = (p - x) / SIZE;
+    if (x > 0) stack.push(p - 1);
+    if (x < SIZE - 1) stack.push(p + 1);
+    if (y > 0) stack.push(p - SIZE);
+    if (y < SIZE - 1) stack.push(p + SIZE);
+  }
+  ctx.putImageData(im, 0, 0);
+}
+
+function pos(e){
+  const r = cv.getBoundingClientRect();
+  const t = e.touches ? e.touches[0] : e;
+  return [Math.round((t.clientX - r.left) * SIZE / r.width), Math.round((t.clientY - r.top) * SIZE / r.height)];
+}
+
+cv.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  snap();
+  const [x, y] = pos(e);
+  if (mode === 'fill'){ fillAt(x, y); return; }
+  drawing = true;
+  ctx.beginPath(); ctx.moveTo(x, y);
+  ctx.lineWidth = brush; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = color;
+});
+let drawing = false;
+cv.addEventListener('pointermove', e => {
+  if (!drawing || mode !== 'brush') return;
+  e.preventDefault();
+  const [x, y] = pos(e);
+  ctx.lineTo(x, y); ctx.stroke();
+});
+cv.addEventListener('pointerup', () => { drawing = false; });
+cv.addEventListener('pointerleave', () => { drawing = false; });
+
+document.getElementById('mFill').onclick = () => {
+  mode = 'fill';
+  document.getElementById('mFill').classList.add('on');
+  document.getElementById('mBrush').classList.remove('on');
+  document.getElementById('sub').textContent = 'اختار لون ودوس على الرسمة';
+};
+document.getElementById('mBrush').onclick = () => {
+  mode = 'brush';
+  document.getElementById('mBrush').classList.add('on');
+  document.getElementById('mFill').classList.remove('on');
+  document.getElementById('sub').textContent = 'ارسم بإيدك باللون اللي مختاره';
+};
+document.getElementById('undo').onclick = () => {
+  const s = history.pop();
+  if (s) ctx.putImageData(s, 0, 0);
+};
+document.getElementById('clear').onclick = () => reset();
+document.getElementById('save').onclick = () => {
+  try {
+    const a = document.createElement('a');
+    a.download = 'hekaya-' + id + '.png';
+    a.href = cv.toDataURL('image/png');
+    a.click();
+  } catch (e) {}
+};
+document.getElementById('print').onclick = () => window.print();
+</script>
+</body>
+</html>
