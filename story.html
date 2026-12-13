@@ -449,16 +449,26 @@ if (playAllBtn) playAllBtn.addEventListener('click', () => {
 
 // --- intro / start screen (only for stories that define one) ---
 let installEvt = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e;
-  const b = document.getElementById('installBtn'); if (b) b.hidden = false; });
+function offerInstall(){
+  if (!installEvt) return;
+  let b = document.getElementById('installBtn');
+  if (!b){
+    b = document.createElement('button');
+    b.className = 'btn btn-ghost full-btn'; b.id = 'installBtn';
+    b.textContent = '📲 ثبّتها على الشاشة';
+    const st = document.getElementById('startBtn');
+    if (st && st.parentNode) st.parentNode.insertBefore(b, st.nextSibling);
+  }
+  b.onclick = () => { if (installEvt){ installEvt.prompt(); installEvt = null; b.remove(); } };
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; offerInstall(); });
 function showIntro(){
   const ov = document.createElement('div');
   ov.className = 'intro';
   ov.innerHTML = '<div class="intro-card"><img src="' + story.pages[0].img + '" alt="">' +
     '<h2>' + story.title + '</h2><p>' + story.intro.line + '</p>' +
     '<button class="btn btn-primary full-btn big-start" id="startBtn">▶️ ابدأ القصة</button>' +
-    '<button class="btn btn-ghost full-btn" id="installBtn" hidden>📲 ثبّتها على الشاشة</button>' +
-    '<p class="tiny">' + story.intro.note + '</p></div>';
+        '<p class="tiny">' + story.intro.note + '</p></div>';
   document.body.appendChild(ov);
   document.getElementById('startBtn').onclick = () => {
     ov.remove();
@@ -466,9 +476,7 @@ function showIntro(){
     if (pageAudio()) playCurrent();
     window.scrollTo({top:0});
   };
-  document.getElementById('installBtn').onclick = () => {
-    if (installEvt){ installEvt.prompt(); installEvt = null; }
-  };
+  offerInstall();
 }
 if (story.intro) showIntro();
 
