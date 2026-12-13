@@ -2,8 +2,8 @@
    بيخزّن الموقع كله على التليفون أول زيارة، وبعد كده الصفحات والقصص والصوت
    كلها بتفتح من غير نت. لو غيّرت صور أو أصوات أو صفحات: شغّل
    python3 _tools/build_sw.py  (بيحدّث قائمة الملفات والنسخة لوحده) */
-const VERSION = 'hf9e62eb41e';
-const CACHE = 'hekaya-' + VERSION;
+const VERSION = 'hd631345706';
+const CACHE = 'hekaya-v2-' + VERSION;
 
 /* كل ملفات الموقع — بتتحدّث أوتوماتيك بـ _tools/build_sw.py */
 const PRECACHE = [
@@ -18,14 +18,14 @@ const PRECACHE = [
 'assets/audio/crawl/p08.mp3',
 'assets/audio/crawl/p09.mp3',
 'assets/audio/crawl/p10.mp3',
-'assets/audio/dark/p01.mp3',
-'assets/audio/dark/p02.mp3',
-'assets/audio/dark/p03.mp3',
-'assets/audio/dark/p04.mp3',
-'assets/audio/dark/p05.mp3',
-'assets/audio/dark/p06.mp3',
-'assets/audio/dark/p07.mp3',
-'assets/audio/dark/p08.mp3',
+'assets/audio/dark/v2/p01.mp3',
+'assets/audio/dark/v2/p02.mp3',
+'assets/audio/dark/v2/p03.mp3',
+'assets/audio/dark/v2/p04.mp3',
+'assets/audio/dark/v2/p05.mp3',
+'assets/audio/dark/v2/p06.mp3',
+'assets/audio/dark/v2/p07.mp3',
+'assets/audio/dark/v2/p08.mp3',
 'assets/audio/hadana/p01.mp3',
 'assets/audio/hadana/p02.mp3',
 'assets/audio/hadana/p03.mp3',
