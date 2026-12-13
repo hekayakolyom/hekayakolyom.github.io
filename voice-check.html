@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFF6E9">
+<title>الأصوات — حكاية كل يوم</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts.css?v=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFF6E9;color:#3A2A10;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:21px;margin:8px 0 6px}
+.lead{margin:0 0 16px;color:#6b5a42;font-size:15px}
+.vc{background:#fff;border-radius:22px;padding:14px;margin-bottom:14px;box-shadow:0 6px 18px rgba(122,90,40,.10)}
+.vh{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:#F3A23B;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px}
+h3{margin:2px 0 2px;font-size:16px}
+.meta{margin:0;font-size:13px;color:#8a7a63}
+.play{width:100%;border:0;border-radius:18px;padding:16px;font-size:19px;font-weight:800;color:#fff;background:#2E9E8F;font-family:inherit}
+.play.on{background:#C0573F}
+.note{background:#fff;border-radius:22px;padding:16px;margin-top:6px;box-shadow:0 6px 18px rgba(122,90,40,.10);font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>أنهى صوت تقصده؟</h1>
+  <p class="lead">دوس على كل واحد واسمع الفرق. الأول والتانى من القصص اللى اتنشرت فى الأول، والتالت والرابع نفس صفحة «مَسْك والضلمة» بصوتين متولّدين.</p>
+    <article class="vc">
+    <div class="vh"><span class="num">١</span><div><h3>صوت القصص الأولى — «السوق» صفحة ١</h3><p class="meta">تسجيل بشرى (فيه خلفية صوت طبيعية) · ١٤٥ هرتز · ١٥.٨ ثانية</p></div></div>
+    <button class="play" data-a="assets/audio/souq/p01.mp3">▶️ اسمع</button>
+  </article>
+  <article class="vc">
+    <div class="vh"><span class="num">٢</span><div><h3>صوت القصص الأولى — «مَسْك والقطة البيضا» صفحة ١</h3><p class="meta">نفس نوع الصوت · ١٤٢ هرتز · ٤.٩ ثانية</p></div></div>
+    <button class="play" data-a="assets/audio/mesk/p01.mp3">▶️ اسمع</button>
+  </article>
+  <article class="vc">
+    <div class="vh"><span class="num">٣</span><div><h3>صفحة «مَسْك والضلمة» بصوت Shakir المصرى</h3><p class="meta">صوت راجل مصرى متولّد (مجانى) · ١٢٣ هرتز · ١١.٥ ثانية</p></div></div>
+    <button class="play" data-a="assets/audio/origtest/shakir.mp3">▶️ اسمع</button>
+  </article>
+  <article class="vc">
+    <div class="vh"><span class="num">٤</span><div><h3>صفحة «مَسْك والضلمة» بصوت Salma</h3><p class="meta">الصوت اللى اتستخدم فى القصص الجديدة · ٢١٥ هرتز · ١٢.٤ ثانية</p></div></div>
+    <button class="play" data-a="assets/audio/dark/v2/p01.mp3">▶️ اسمع</button>
+  </article>
+  <section class="note">
+    <b>اللى لقيته:</b> صوت القصص الأولى مش صوت متولّد — ده تسجيل بشرى حقيقى. الدليل: فيه خلفية صوت طبيعية (−٦٣ لـ−٦٨ ديسيبل)، وطبقة الصوت راجل (١٤٢–١٤٥ هرتز). الأصوات المتولّدة (Salma وShakir) مافيهاش خلفية خالص (−١٢٠ ديسيبل) وطبقتها مختلفة. ملاحظات المشروع نفسها بتقول إن صوت «السوق» و«يوسف مش عايز ينام» من تسجيل الأب.
+  </section>
+</div>
+<script>
+const btns = [...document.querySelectorAll('.play')];
+let cur = null;
+btns.forEach(b => b.addEventListener('click', () => {
+  if (cur && cur.b === b && !cur.au.paused) { cur.au.pause(); cur.au.currentTime = 0; b.classList.remove('on'); b.textContent = '▶️ اسمع'; return; }
+  if (cur) { cur.au.pause(); cur.au.currentTime = 0; cur.b.classList.remove('on'); cur.b.textContent = '▶️ اسمع'; }
+  const au = new Audio(b.dataset.a);
+  au.play().catch(() => {});
+  b.classList.add('on'); b.textContent = '⏸ وقف';
+  au.addEventListener('ended', () => { b.classList.remove('on'); b.textContent = '▶️ اسمع'; });
+  cur = {b, au};
+}));
+</script>
+</body>
+</html>
