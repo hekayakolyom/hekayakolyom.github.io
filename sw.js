@@ -2,7 +2,7 @@
    بيخزّن الموقع كله على التليفون أول زيارة، وبعد كده الصفحات والقصص والصوت
    كلها بتفتح من غير نت. لو غيّرت صور أو أصوات أو صفحات: شغّل
    python3 _tools/build_sw.py  (بيحدّث قائمة الملفات والنسخة لوحده) */
-const VERSION = 'h6b871653fe';
+const VERSION = 'he8f0711f49';
 const CACHE = 'hekaya-' + VERSION;
 
 /* كل ملفات الموقع — بتتحدّث أوتوماتيك بـ _tools/build_sw.py */
@@ -18,6 +18,14 @@ const PRECACHE = [
 'assets/audio/crawl/p08.mp3',
 'assets/audio/crawl/p09.mp3',
 'assets/audio/crawl/p10.mp3',
+'assets/audio/dark/p01.mp3',
+'assets/audio/dark/p02.mp3',
+'assets/audio/dark/p03.mp3',
+'assets/audio/dark/p04.mp3',
+'assets/audio/dark/p05.mp3',
+'assets/audio/dark/p06.mp3',
+'assets/audio/dark/p07.mp3',
+'assets/audio/dark/p08.mp3',
 'assets/audio/hadana/p01.mp3',
 'assets/audio/hadana/p02.mp3',
 'assets/audio/hadana/p03.mp3',
@@ -221,6 +229,14 @@ const PRECACHE = [
 'assets/watercolor/crawl/p08.webp',
 'assets/watercolor/crawl/p09.webp',
 'assets/watercolor/crawl/p10.webp',
+'assets/watercolor/dark/p01.webp',
+'assets/watercolor/dark/p02.webp',
+'assets/watercolor/dark/p03.webp',
+'assets/watercolor/dark/p04.webp',
+'assets/watercolor/dark/p05.webp',
+'assets/watercolor/dark/p06.webp',
+'assets/watercolor/dark/p07.webp',
+'assets/watercolor/dark/p08.webp',
 'assets/watercolor/hadana/p01.webp',
 'assets/watercolor/hadana/p02.webp',
 'assets/watercolor/hadana/p03.webp',
