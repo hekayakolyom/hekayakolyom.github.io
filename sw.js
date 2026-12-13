@@ -2,7 +2,7 @@
    بيخزّن الموقع كله على التليفون أول زيارة، وبعد كده الصفحات والقصص والصوت
    كلها بتفتح من غير نت. لو غيّرت صور أو أصوات أو صفحات: شغّل
    python3 _tools/build_sw.py  (بيحدّث قائمة الملفات والنسخة لوحده) */
-const VERSION = 'h3ae4542a80';
+const VERSION = 'h64329ea2b1';
 const CACHE = 'hekaya-' + VERSION;
 
 /* كل ملفات الموقع — بتتحدّث أوتوماتيك بـ _tools/build_sw.py */
@@ -160,11 +160,6 @@ const PRECACHE = [
 'assets/audio/voice/star.mp3',
 'assets/audio/voice/tryagain.mp3',
 'assets/audio/voice/win.mp3',
-'assets/audio/voicetest/v1.mp3',
-'assets/audio/voicetest/v2.mp3',
-'assets/audio/voicetest/v3.mp3',
-'assets/audio/voicetest/v4.mp3',
-'assets/audio/voicetest/v5.mp3',
 'assets/audio/words/01.mp3',
 'assets/audio/words/02.mp3',
 'assets/audio/words/03.mp3',
@@ -362,8 +357,7 @@ const PRECACHE = [
 'index.html',
 'manifest.webmanifest',
 'stories.html',
-'story.html',
-'voice-test.html'
+'story.html'
 ];
 
 const IMG = /\.(?:jpg|jpeg|png|webp|gif|svg|ico)$/i;
