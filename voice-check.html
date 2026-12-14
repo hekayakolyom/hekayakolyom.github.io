@@ -62,8 +62,7 @@ btns.forEach(b => b.addEventListener('click', () => {
   if (cur && cur.b === b && !cur.au.paused) { cur.au.pause(); cur.au.currentTime = 0; b.classList.remove('on'); b.textContent = '▶️ اسمع'; return; }
   if (cur) { cur.au.pause(); cur.au.currentTime = 0; cur.b.classList.remove('on'); cur.b.textContent = '▶️ اسمع'; }
   const au = new Audio(b.dataset.a);
-  au.play().catch(() => {});
-  b.classList.add('on'); b.textContent = '⏸ وقف';
+  au.play().then(() => { b.classList.add('on'); b.textContent = '⏸ وقف'; }).catch(() => { b.classList.remove('on'); b.textContent = '▶️ اسمع'; });
   au.addEventListener('ended', () => { b.classList.remove('on'); b.textContent = '▶️ اسمع'; });
   cur = {b, au};
 }));
