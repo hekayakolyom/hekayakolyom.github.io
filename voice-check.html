@@ -27,7 +27,7 @@ h3{margin:2px 0 2px;font-size:16px}
 </head>
 <body>
 <div class="wrap">
-  <h1>أقرب صوت للصوت الأصلى</h1>
+  <h1>أقرب صوت للصوت الأصلى — ومعاه Gacrux مصحّح الطبقة</h1>
   <p class="lead">قارنت ١٥ صوت Gemini بالصوت الأصلى «السوق» على ٣ مقاييس: طبقة الصوت، والبصمة الطيفية (LTAS وMFCC)، ووضوح النطق بالتفريغ. Rasalgethi الأقرب فى الطبقة والنطق، وAlnilam أقرب فى التيمبر. اسمع الاتنين وقول أنهى واحد.</p>
   <article class="vc">
     <div class="vh"><span class="num">١</span><div><h3>صوت القصص الأولى — «السوق» صفحة ١</h3><p class="meta">الأصلى · ١٤٥–١٥٠ هرتز · ١٥.٨ ثانية</p></div></div>
@@ -45,8 +45,16 @@ h3{margin:2px 0 2px;font-size:16px}
     <div class="vh"><span class="num">٤</span><div><h3>صفحة «مَسْك والضلمة» بصوت Alnilam — بديل</h3><p class="meta">Gemini · ١٣٣ هرتز · أقرب تيمبر ٩٣.٥٪ · وضوح ٩٧.٢٪</p></div></div>
     <button class="play" data-a="assets/audio/origtest/alnilam.mp3">▶️ اسمع</button>
   </article>
+  <article class="vc">
+    <div class="vh"><span class="num">٥</span><div><h3>Gacrux بعد تصحيح الطبقة</h3><p class="meta">١٥١ هرتز (زى الأصل) · ١٢.٩ ثانية · تيمبر ٨٣٪ (نزل من ٩٢٪ قبل التصحيح)</p></div></div>
+    <button class="play" data-a="assets/audio/origtest/ff_pitch.mp3">▶️ اسمع</button>
+  </article>
+  <article class="vc">
+    <div class="vh"><span class="num">٦</span><div><h3>Gacrux مصحّح + أبطأ ١٥٪</h3><p class="meta">١٥٠ هرتز · ١٥.٢ ثانية (نفس طول كلام الأصل) · تيمبر ٨٤.٨٪</p></div></div>
+    <button class="play" data-a="assets/audio/origtest/ff_pitch_s85.mp3">▶️ اسمع</button>
+  </article>
   <section class="note">
-    <b>الأرقام:</b> الأصل «السوق» ١٤٥–١٥٠ هرتز. Rasalgethi ١٤٥ هرتز وتفريغه ٩٨.٦٪ (أوضح من الأصل نفسه ٩١.١٪)، تقارب التيمبر ٩٠.٦٪. Alnilam ١٣٣ هرتز بس تيمبره أقرب (٩٣.٥٪) وتفريغه ٩٧.٢٪. Iapetus وOrus قريبين برضه (٩١.٤٪ و٩٠.٧٪) بس مش على الصفحة.
+    <b>نتيجة تصحيح الطبقة:</b> Gacrux الأصلى ١٨٤ هرتز وتيمبره ٩٢.١٪. بعد التصحيح بقى ١٥٠–١٥١ هرتز (نفس طبقة الأصل) بس التيمبر نزل لـ٨٣–٨٤.٨٪ — يعنى الطبقة اتظبطت والتيمبر بعد. أحسن محاولة كانت المصحّح + أبطأ ١٥٪ (تيمبر ٨٤.٨٪، وطوله ١٥.٢ ثانية زى طول كلام الأصل بالظبط). للمقارنة: Rasalgethi طبعه ١٤٥ هرتز طبيعى وتيمبره ٩٠٪، وAlnilam ٩٣.٥٪ بس أعمق. الخلاصة: الأصل أقرب لصوت Gemini أعمق طبيعى، مش Gacrux بعد تصحيح طبقة.
   </section>
 </div>
 <script>

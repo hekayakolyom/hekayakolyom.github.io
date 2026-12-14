@@ -2,7 +2,7 @@
    بيخزّن الموقع كله على التليفون أول زيارة، وبعد كده الصفحات والقصص والصوت
    كلها بتفتح من غير نت. لو غيّرت صور أو أصوات أو صفحات: شغّل
    python3 _tools/build_sw.py  (بيحدّث قائمة الملفات والنسخة لوحده) */
-const VERSION = 'h292fb8d13c';
+const VERSION = 'hd6d69eac24';
 const CACHE = 'hekaya-v2-' + VERSION;
 
 /* كل ملفات الموقع — بتتحدّث أوتوماتيك بـ _tools/build_sw.py */
@@ -125,6 +125,8 @@ const PRECACHE = [
 'assets/audio/omartoy/p09.mp3',
 'assets/audio/omartoy/p10.mp3',
 'assets/audio/origtest/alnilam.mp3',
+'assets/audio/origtest/ff_pitch.mp3',
+'assets/audio/origtest/ff_pitch_s85.mp3',
 'assets/audio/origtest/rasalgethi.mp3',
 'assets/audio/rain/p01.mp3',
 'assets/audio/rain/p02.mp3',
