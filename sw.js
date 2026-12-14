@@ -2,7 +2,7 @@
    بيخزّن الموقع كله على التليفون أول زيارة، وبعد كده الصفحات والقصص والصوت
    كلها بتفتح من غير نت. لو غيّرت صور أو أصوات أو صفحات: شغّل
    python3 _tools/build_sw.py  (بيحدّث قائمة الملفات والنسخة لوحده) */
-const VERSION = 'hdd579e6b40';
+const VERSION = 'h7fadc3a220';
 const CACHE = 'hekaya-v2-' + VERSION;
 
 /* كل ملفات الموقع — بتتحدّث أوتوماتيك بـ _tools/build_sw.py */
@@ -18,14 +18,6 @@ const PRECACHE = [
 'assets/audio/crawl/p08.mp3',
 'assets/audio/crawl/p09.mp3',
 'assets/audio/crawl/p10.mp3',
-'assets/audio/dark/v2/p01.mp3',
-'assets/audio/dark/v2/p02.mp3',
-'assets/audio/dark/v2/p03.mp3',
-'assets/audio/dark/v2/p04.mp3',
-'assets/audio/dark/v2/p05.mp3',
-'assets/audio/dark/v2/p06.mp3',
-'assets/audio/dark/v2/p07.mp3',
-'assets/audio/dark/v2/p08.mp3',
 'assets/audio/dark/v3/p01.mp3',
 'assets/audio/dark/v3/p02.mp3',
 'assets/audio/dark/v3/p03.mp3',
@@ -132,8 +124,6 @@ const PRECACHE = [
 'assets/audio/omartoy/p08.mp3',
 'assets/audio/omartoy/p09.mp3',
 'assets/audio/omartoy/p10.mp3',
-'assets/audio/origtest/kore-a.mp3',
-'assets/audio/origtest/kore-b.mp3',
 'assets/audio/rain/p01.mp3',
 'assets/audio/rain/p02.mp3',
 'assets/audio/rain/p03.mp3',
