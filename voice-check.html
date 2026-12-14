@@ -16,19 +16,21 @@ body{margin:0;background:#FFF6E9;color:#3A2A10;font-family:system-ui,-apple-syst
 h1{font-size:21px;margin:8px 0 6px}
 .lead{margin:0 0 16px;color:#6b5a42;font-size:15px}
 .vc{background:#fff;border-radius:22px;padding:14px;margin-bottom:14px;box-shadow:0 6px 18px rgba(122,90,40,.10)}
+.vc.best{border:2px solid #2E9E8F}
 .vh{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
 .num{flex:0 0 34px;height:34px;border-radius:50%;background:#F3A23B;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px}
 h3{margin:2px 0 2px;font-size:16px}
 .meta{margin:0;font-size:13px;color:#8a7a63}
 .play{width:100%;border:0;border-radius:18px;padding:16px;font-size:19px;font-weight:800;color:#fff;background:#2E9E8F;font-family:inherit}
 .play.on{background:#C0573F}
-.note{background:#fff;border-radius:22px;padding:16px;margin-top:6px;box-shadow:0 6px 18px rgba(122,90,40,.10);font-size:15px}
+.note{background:#fff;border-radius:22px;padding:16px;margin-top:6px;box-shadow:0 6px 18px rgba(122,90,40,.10);font-size:14px;color:#5b4a33}
+.note b{color:#3A2A10}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>الأصلين + Kore</h1>
-  <p class="lead">اتنين من القصص اللى اتنشرت فى الأول، واتنين Kore على نفس صفحة «مَسْك والضلمة». اسمع الفرق فى الطبقة والنطق.</p>
+  <h1>الأصلين + تلات أصوات جديدة</h1>
+  <p class="lead">اتنين من القصص اللى اتنشرت فى الأول، وتلات أصوات Gemini على نفس صفحة «مَسْك والضلمة». اسمع الطبقة والنطق وقول لى رقم الصوت.</p>
   <article class="vc">
     <div class="vh"><span class="num">١</span><div><h3>صوت القصص الأولى — «السوق» صفحة ١</h3><p class="meta">الأصلى · ١٥٠ هرتز · ١٥.٨ ثانية</p></div></div>
     <button class="play" data-a="assets/audio/souq/p01.mp3">▶️ اسمع</button>
@@ -37,16 +39,20 @@ h3{margin:2px 0 2px;font-size:16px}
     <div class="vh"><span class="num">٢</span><div><h3>صوت القصص الأولى — «مَسْك والقطة» صفحة ١</h3><p class="meta">الأصلى · ١٤٢ هرتز · ٤.٩ ثانية</p></div></div>
     <button class="play" data-a="assets/audio/mesk/p01.mp3">▶️ اسمع</button>
   </article>
-  <article class="vc">
-    <div class="vh"><span class="num">٣</span><div><h3>Kore بإعدادات «حكاية أطفال»</h3><p class="meta">٢٠٨ هرتز · ١٣.٢ ثانية · تيمبر ٧١.٩٪ · وضوح ٩٨.٦٪</p></div></div>
-    <button class="play" data-a="assets/audio/origtest/kore-a.mp3">▶️ اسمع</button>
+  <article class="vc best">
+    <div class="vh"><span class="num">٣</span><div><h3>Laomedeia — الطبقة متظبطة على ١٥١ هرتز</h3><p class="meta">أقرب صوت للأصل · ١٥١ هرتز · ١٢.٧ ثانية · تيمبر ٩٦.٩٪ · نطق واضح</p></div></div>
+    <button class="play" data-a="assets/audio/vc2/laomedeia-150.mp3">▶️ اسمع</button>
   </article>
   <article class="vc">
-    <div class="vh"><span class="num">٤</span><div><h3>Kore بإعدادات فيديوهات «ميعادك»</h3><p class="meta">١٨٨ هرتز · ٩.٤ ثانية · تيمبر ٨١.٦٪ · وضوح ٩٥.٨٪</p></div></div>
-    <button class="play" data-a="assets/audio/origtest/kore-b.mp3">▶️ اسمع</button>
+    <div class="vh"><span class="num">٤</span><div><h3>Vindemiatrix — زى ما هو</h3><p class="meta">٢٠٠ هرتز · ١٢.٠ ثانية · تيمبر ٩٥.٢٪ · نطق مضبوط ١٠٠٪</p></div></div>
+    <button class="play" data-a="assets/audio/vc2/vindemiatrix.mp3">▶️ اسمع</button>
+  </article>
+  <article class="vc">
+    <div class="vh"><span class="num">٥</span><div><h3>Erinome — زى ما هو</h3><p class="meta">١٨٤ هرتز · ١١.٧ ثانية · تيمبر ٩٤.٤٪ · نطق مضبوط ٩٤٪</p></div></div>
+    <button class="play" data-a="assets/audio/vc2/erinome.mp3">▶️ اسمع</button>
   </article>
   <section class="note">
-    <b>الأرقام:</b> الأصل «السوق» ١٥٠ هرتز. Kore بإعدادات الأطفال ٢٠٨ هرتز وتيمبرها ٧١.٩٪، وKore بإعدادات ميعادك ١٨٨ هرتز وتيمبرها ٨١.٦٪. الاتنين أوضح نطقًا من الأصل (٩٨.٦٪ و٩٥.٨٪ مقابل ٩١.١٪) بس أبعد عن طبقته وتيمبره — يعنى Kore مش هو صوت الأصل.
+    <b>الأرقام:</b> الأصل «السوق» ١٥٠ هرتز. التيمبر نسبة تشابه الطيف الصوتى بالأصل، وكل ما قرب من ١٠٠٪ كل ما الصوت أشبه. Laomedeia كان طبقه ١٧٨ هرتز وتيمبره ٩٢.٩٪، ولما نزّلنا طبقته لـ١٥١ هرتز طلع تيمبره ٩٦.٩٪ — أعلى تشابه وصله أى صوت جربناه. Vindemiatrix وErinome طبقتهم أعلى من الأصل (٢٠٠ و١٨٤ هرتز) بس تيمبرهم ٩٥.٢٪ و٩٤.٤٪.
   </section>
 </div>
 <script>
