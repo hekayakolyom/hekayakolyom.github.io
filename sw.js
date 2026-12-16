@@ -2,7 +2,7 @@
    بيخزّن الموقع كله على التليفون أول زيارة، وبعد كده الصفحات والقصص والصوت
    كلها بتفتح من غير نت. لو غيّرت صور أو أصوات أو صفحات: شغّل
    python3 _tools/build_sw.py  (بيحدّث قائمة الملفات والنسخة لوحده) */
-const VERSION = 'hcb38344eb6';
+const VERSION = 'h01ac3b4fbb';
 const CACHE = 'hekaya-v2-' + VERSION;
 
 /* كل ملفات الموقع — بتتحدّث أوتوماتيك بـ _tools/build_sw.py */
@@ -134,6 +134,16 @@ const PRECACHE = [
 'assets/audio/rain/p08.mp3',
 'assets/audio/rain/p09.mp3',
 'assets/audio/rain/p10.mp3',
+'assets/audio/sabr/g1/p01.mp3',
+'assets/audio/sabr/g1/p02.mp3',
+'assets/audio/sabr/g1/p03.mp3',
+'assets/audio/sabr/g1/p04.mp3',
+'assets/audio/sabr/g1/p05.mp3',
+'assets/audio/sabr/g1/p06.mp3',
+'assets/audio/sabr/g1/p07.mp3',
+'assets/audio/sabr/g1/p08.mp3',
+'assets/audio/sabr/g1/p09.mp3',
+'assets/audio/sabr/g1/p10.mp3',
 'assets/audio/souq/p01.mp3',
 'assets/audio/souq/p02.mp3',
 'assets/audio/souq/p03.mp3',
@@ -311,6 +321,16 @@ const PRECACHE = [
 'assets/watercolor/rain/p08.webp',
 'assets/watercolor/rain/p09.webp',
 'assets/watercolor/rain/p10.webp',
+'assets/watercolor/sabr/p01.webp',
+'assets/watercolor/sabr/p02.webp',
+'assets/watercolor/sabr/p03.webp',
+'assets/watercolor/sabr/p04.webp',
+'assets/watercolor/sabr/p05.webp',
+'assets/watercolor/sabr/p06.webp',
+'assets/watercolor/sabr/p07.webp',
+'assets/watercolor/sabr/p08.webp',
+'assets/watercolor/sabr/p09.webp',
+'assets/watercolor/sabr/p10.webp',
 'assets/watercolor/souq/p01.webp',
 'assets/watercolor/souq/p02.webp',
 'assets/watercolor/souq/p03.webp',
@@ -341,6 +361,7 @@ const PRECACHE = [
 'assets/watercolor/youssef/p08.webp',
 'assets/watercolor/youssef/p09.webp',
 'assets/watercolor/youssef/p10.webp',
+'book-letters.html',
 'book-numbers.html',
 'books.html',
 'color.html',
@@ -353,6 +374,7 @@ const PRECACHE = [
 'game-letters.html',
 'game-memory.html',
 'game-odd.html',
+'game-opposites.html',
 'game-order.html',
 'game-puzzle.html',
 'game-shapes.html',
